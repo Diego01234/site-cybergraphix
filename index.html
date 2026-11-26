@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cyber Graphix 🐺</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
 <style>
@@ -1596,6 +1597,244 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* Botão "↑" não fica por cima do botão do carrinho */
   .scroll-top { z-index: 650; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   🐺 CYBER SKIN — identidade visual da Cyber Graphix
+   ───────────────────────────────────────────────────────────────────
+   Baseado nas artes: Kit Fã · Catálogo · Universitário · Promoções
+   Fixas · Serviços de Informática.
+
+   ► SÓ ESTILO: nenhum HTML de funcionamento nem JavaScript foi alterado.
+   ► Este bloco fica NO FIM do <style> de propósito (vence os de cima).
+   ► Para voltar ao visual antigo: apague este bloco inteiro.
+   ► Para mudar a cor principal: edite --lime logo abaixo.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. CORES DA MARCA ──────────────────────────────────────────── */
+:root{
+  --lime:#c6ff00;            /* ↓ VERDE-LIMÃO da marca (etiquetas de preço, botões, destaques) */
+  --ink:#0a0a0a;             /* ↓ PRETO dos textos sobre o limão */
+  --pill:#4a4a4a;            /* ↓ CINZA-ESCURO das "pílulas" de título (como "4 PHOTOCARDS") */
+  --metal1:#f3f4f5;          /* ↓ CINZA METÁLICO claro (cards) */
+  --metal2:#b4b8bc;          /* ↓ CINZA METÁLICO escuro (cards) */
+
+  /* as variáveis antigas agora apontam para as cores da marca */
+  --bg:#07080a; --bg2:#0d0f12; --bg3:#14171b;
+  --cyan:#c6ff00;            /* ex-ciano → limão */
+  --mag:#c04dff;             /* ex-magenta → roxo das "Promoções Fixas" */
+  --yel:#ff6a1f;             /* ex-amarelo → laranja das "Promoções Fixas" */
+  --purp:#9b00ff;
+  --grn:#7dff4f;
+  --w:#f2f4f5; --dim:#8a929a;
+  --bc:rgba(198,255,0,.24); --bm:rgba(192,77,255,.32);
+  --gb:rgba(198,255,0,.04); --gm:rgba(192,77,255,.05);
+
+  /* ↓ CANTO CORTADO (chanfro) usado nos painéis — troque 16px para mudar o corte */
+  --chamfer:polygon(0 16px,16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px));
+}
+html{scrollbar-color:var(--lime) #0b0d10;}
+::selection{background:var(--lime);color:var(--ink);}
+body::after{background-image:linear-gradient(rgba(198,255,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(198,255,0,.035) 1px,transparent 1px);}
+
+/* ─── 2. NAV — barra preta com faixa diagonal limão ─────────────── */
+nav{background:rgba(7,8,10,.95);border-bottom:2px solid var(--lime);}
+nav::after{                                   /* ↓ faixa listrada embaixo do menu (estilo "CAUTION") */
+  content:'';position:absolute;left:0;right:0;bottom:-9px;height:6px;pointer-events:none;
+  background:repeating-linear-gradient(-60deg,var(--lime) 0 10px,transparent 10px 20px);
+}
+.nav-brand{background:linear-gradient(90deg,#fff,var(--lime));-webkit-background-clip:text;background-clip:text;}
+.mais-sites-btn,.nav-menu-btn{border-radius:999px;}
+
+/* ─── 3. HERO ────────────────────────────────────────────────────── */
+.hero-glow{background:radial-gradient(circle,rgba(198,255,0,.10) 0%,transparent 65%);}
+.hero-glow2{background:radial-gradient(circle,rgba(155,0,255,.14) 0%,transparent 65%);}
+/* ↓ as duas "lâminas" limão nos cantos, como no Kit Fã */
+.hero::before{content:'';position:absolute;top:78px;left:0;width:min(34vw,320px);height:26px;background:var(--lime);
+  clip-path:polygon(0 0,100% 0,calc(100% - 26px) 100%,0 100%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;right:0;width:min(40vw,380px);height:34px;background:var(--lime);
+  clip-path:polygon(34px 0,100% 0,100% 100%,0 100%);pointer-events:none;}
+
+/* ↓ cartões flutuantes viram "polaroides" brancas */
+.f-card{background:linear-gradient(145deg,#fafafa,#d6d9dc);border:none;box-shadow:0 0 30px rgba(198,255,0,.2);}
+.f-card .inner{background:linear-gradient(135deg,#1b1f24,#0a0a0a);border:1px solid #000;}
+
+.brand-tag{color:var(--lime);}
+/* ↓ logo: metal prateado com sombra limão deslocada (efeito do "KIT FÃ" vazado) */
+.logo{
+  background:linear-gradient(180deg,#ffffff 0%,#dcdfe2 55%,#9aa1a7 100%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(3px 3px 0 rgba(198,255,0,.55)) drop-shadow(0 0 26px rgba(198,255,0,.22));
+}
+/* ↓ subtítulo vira etiqueta limão */
+.logo-sub{color:var(--ink);background:var(--lime);text-shadow:none;font-weight:700;padding:6px 22px;
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);}
+
+/* ↓ avisos do topo viram "pílulas" cinza-escuro com texto branco */
+.hero-badge{background:var(--pill);border:2px solid #1d1d1d;border-radius:22px;}
+.hero-badge span{color:#fff;font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.03em;}
+.hero-badges .hero-badge:first-child span{color:var(--lime);}
+.hero-badge--mag{background:#3d2b55;border-color:#1d1d1d;}
+.hero-badge--mag span{color:#e2b8ff;}
+.hero-badge--warn{background:#4a3322;border-color:#1d1d1d;}
+.hero-badge--warn span{color:#ffb27a;}
+.hero-desc{color:rgba(242,244,245,.75);}
+
+.btn-primary{background:var(--lime);color:var(--ink);box-shadow:0 0 32px rgba(198,255,0,.4);}
+.btn-primary:hover{box-shadow:0 0 60px rgba(198,255,0,.7),0 0 100px rgba(155,0,255,.3);}
+.scroll-hint{color:rgba(198,255,0,.55);}
+
+/* contador de entrega: painel preto com canto cortado (a cor do contador continua sendo controlada pelo JS) */
+.delivery-timer-box{background:rgba(0,0,0,.6);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));}
+.dtimer-label{color:#aab2b9;}
+
+/* ─── 4. TÍTULOS DAS SEÇÕES ──────────────────────────────────────── */
+.sec-eye{display:inline-block;background:var(--pill);color:var(--lime);border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:4px 14px;opacity:1;}
+.sec-title{background:linear-gradient(90deg,#fff 0%,var(--lime) 100%);-webkit-background-clip:text;background-clip:text;}
+/* ↓ barrinha arco-íris embaixo do título (como no cartaz Universitário) */
+.sec-title::after{content:'';display:block;width:110px;height:5px;margin-top:10px;
+  background:linear-gradient(90deg,#ff3d8b,#9b00ff,var(--lime));-webkit-text-fill-color:initial;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   5. MÓDULO 01 — SIMULADOR  (aqui o RESULTADO DOS VALORES ganha destaque)
+   ═══════════════════════════════════════════════════════════════════ */
+.sim-input-panel{background:linear-gradient(145deg,#15181c,#0b0c0e);border:none;clip-path:var(--chamfer);
+  box-shadow:inset 0 0 0 1px var(--bc);}
+.sim-input{border:2px solid rgba(198,255,0,.4);}
+.sim-or span{border-radius:999px;background:var(--pill);color:#fff;border-color:#222;}
+
+.sim-table-head{background:var(--pill);border-color:#222;}
+.sim-table-head .sim-col{color:#fff;font-family:'Poppins',sans-serif;font-weight:700;}
+
+.sim-row{background:rgba(255,255,255,.025);border-color:rgba(198,255,0,.16);}
+.sim-row:hover{background:rgba(198,255,0,.07);}
+.sim-row.selected{background:rgba(198,255,0,.11);border-color:var(--lime);box-shadow:inset 5px 0 0 var(--lime);}
+.sim-prod-name{font-family:'Poppins',sans-serif;font-weight:800;}
+.sim-qty-val{color:#fff;}
+.sim-unit-val{color:#d6dade;}
+/* ↓ TOTAL do produto = ETIQUETA LIMÃO com número preto (igual ao "R$ 24,90" do Kit Fã) */
+.sim-total-val{display:inline-block;background:var(--lime);color:var(--ink);font-weight:900;padding:6px 7px;text-align:center;
+  clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);}
+.sim-row.disabled .sim-total-val{background:transparent;color:var(--dim);}   /* ↓ linha abaixo do mínimo fica apagada */
+.sim-badge-ok{color:var(--lime);}
+
+.sim-footer{background:rgba(198,255,0,.07);border-color:var(--bc);}
+.sim-selected-info{color:var(--lime);}
+.sim-add-btn{background:var(--lime);color:var(--ink);box-shadow:0 0 20px rgba(198,255,0,.35);}
+.sim-add-btn:hover{box-shadow:0 0 40px rgba(198,255,0,.65);}
+
+/* ═══════════════════════════════════════════════════════════════════
+   6. MÓDULO 02 — CARDS DE PRODUTO (painel metálico + pílula + etiqueta de preço)
+   ═══════════════════════════════════════════════════════════════════ */
+.product-card{
+  background:linear-gradient(150deg,var(--metal1) 0%,#cfd2d5 55%,var(--metal2) 100%);   /* ↓ cinza metálico das artes */
+  border:none;color:var(--ink);clip-path:var(--chamfer);
+}
+.product-card:hover{background:linear-gradient(150deg,#ffffff 0%,#d9dcdf 55%,#bfc3c7 100%);box-shadow:none;}
+.product-card::before{width:5px;background:linear-gradient(to bottom,var(--ink),var(--pill));opacity:1;}
+.product-card::after{height:6px;background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,var(--lime) 7px 14px);}   /* ↓ faixa listrada no topo */
+.product-card.in-cart::before{width:8px;background:linear-gradient(to bottom,#00c853,var(--lime));}
+.product-card.in-cart::after{background:repeating-linear-gradient(-45deg,#00a843 0 7px,var(--lime) 7px 14px);}   /* ↓ listra VERDE = já está no carrinho */
+
+/* ↓ NOME = "pílula" cinza-escuro com texto branco (como nas artes) */
+.product-name{display:inline-block;max-width:100%;background:var(--pill);color:#fff;font-family:'Poppins',sans-serif;font-weight:800;
+  font-size:.86rem;letter-spacing:.02em;line-height:1.25;padding:8px 16px;border-radius:18px;border:2px solid #2b2b2b;margin-bottom:6px;}
+.product-size{color:#2b3036;font-family:'Poppins',sans-serif;font-weight:600;margin-top:6px;}
+
+.qty-btn{background:var(--ink);border:none;color:var(--lime);}
+.qty-btn:hover{background:var(--lime);color:var(--ink);box-shadow:none;}
+.qty-in{background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700;}
+.qty-in:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--lime);}
+
+/* ↓ RESULTADO DO PREÇO — o preço/un vira etiqueta preta; o SUBTOTAL vira uma faixa limão grande */
+.u-price{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;color:#2b3036;font-family:'Poppins',sans-serif;font-weight:600;}
+.u-price .tier-note{color:#4a525a;font-weight:600;}
+.u-price strong{display:inline-block;background:var(--ink);color:var(--lime);font-family:'Orbitron',monospace;font-weight:900;
+  font-size:.9rem;padding:4px 10px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);}
+.u-price strong:nth-of-type(2){                    /* ↓ SUBTOTAL: etiqueta limão em linha própria */
+  flex:1 1 100%;background:var(--lime);color:var(--ink);font-size:1.25rem;padding:10px 14px;text-align:center;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);
+}
+
+/* ↓ aviso de desconto progressivo: caixa preta com texto claro (antes ficava ilegível no fundo claro) */
+.discount-hint{background:var(--ink);border:1px solid rgba(198,255,0,.45);border-left:4px solid var(--lime);color:#e8ecef;}
+.discount-hint strong{color:var(--lime);}
+.discount-hint .save-line,.discount-hint .best-price{color:#7dff4f;}
+
+/* ↓ botões do card */
+.cart-item-btn{background:var(--ink);color:var(--lime);box-shadow:none;}
+.cart-item-btn:hover{background:var(--lime);color:var(--ink);box-shadow:none;}
+.cart-item-btn.in-cart{background:linear-gradient(90deg,#00c853,var(--lime));color:var(--ink);}
+
+/* ↓ filtros de grupo: pílulas */
+.group-chip{border-radius:999px;font-weight:700;}
+.group-title{font-family:'Orbitron',monospace;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   7. CARRINHO FLUTUANTE
+   ═══════════════════════════════════════════════════════════════════ */
+.sim-cart-panel{background:#0b0d10;border-color:var(--lime);box-shadow:-4px 0 32px rgba(0,0,0,.6),0 0 26px rgba(198,255,0,.14);}
+.sim-cart-header{background:var(--lime);border-bottom:none;}
+.sim-cart-title{color:var(--ink);}
+.sim-cart-close{color:var(--ink);}
+.sim-cart-close:hover{color:#fff;}
+.sim-cart-item-name{color:#fff;}
+.sim-cart-item-price{color:var(--lime);}
+.sim-cart-total{background:var(--lime);color:var(--ink);border-top:none;font-size:1.05rem;}   /* ↓ TOTAL do carrinho em faixa limão */
+.sim-cart-go{background:#2b2f34;color:#fff;}
+.sim-cart-go:hover{box-shadow:0 0 24px rgba(198,255,0,.35);}
+.sim-cart-fab{background:var(--lime);color:var(--ink);box-shadow:0 0 24px rgba(198,255,0,.45);}
+.sim-cart-fab:hover{box-shadow:0 0 42px rgba(198,255,0,.75);}
+
+/* ═══════════════════════════════════════════════════════════════════
+   8. MÓDULO 03 — RESUMO (valor final em destaque máximo)
+   ═══════════════════════════════════════════════════════════════════ */
+.sum-title{color:var(--lime);text-shadow:none;}
+.sum-item{color:#e8ecef;padding:12px 0;border-bottom:1px dashed rgba(198,255,0,.2);}
+.sum-item .r{color:var(--lime);font-family:'Orbitron',monospace;font-weight:700;font-size:.95rem;}   /* ↓ valor de cada item */
+.sum-total{background:var(--lime);padding:18px 24px;margin-top:14px;border-top:none;
+  clip-path:polygon(18px 0,100% 0,calc(100% - 18px) 100%,0 100%);}                                      /* ↓ TOTAL FINAL: faixa limão */
+.tot-lbl{color:var(--ink);font-weight:700;}
+.tot-val{color:var(--ink);text-shadow:none;font-size:2.3rem;}
+.sum-pending{background:rgba(255,106,31,.08);border-color:rgba(255,106,31,.4);border-left-color:var(--yel);}
+.sum-pending-title{color:#ffb27a;}
+.sum-pending-btn{background:var(--lime);color:var(--ink);}
+
+/* ═══════════════════════════════════════════════════════════════════
+   9. POPUP · FOOTER
+   ═══════════════════════════════════════════════════════════════════ */
+.popup-box{background:#0b0d10;border-color:var(--lime);}
+.popup-box::before{height:6px;background:repeating-linear-gradient(-45deg,var(--lime) 0 8px,var(--ink) 8px 16px);}
+.popup-title{color:var(--lime);}
+.popup-item:nth-child(1){background:rgba(198,255,0,.05);border-color:rgba(198,255,0,.2);border-left-color:var(--lime);}
+.popup-item:nth-child(1) .popup-item-text{color:var(--lime);}
+.popup-item:nth-child(2) .popup-item-text{color:#e2b8ff;}
+.popup-item:nth-child(3){background:rgba(255,106,31,.06);border-color:rgba(255,106,31,.25);border-left-color:var(--yel);}
+.popup-item:nth-child(3) .popup-item-text{color:#ffb27a;}
+.popup-btn{background:var(--lime);color:var(--ink);box-shadow:0 0 24px rgba(198,255,0,.35);}
+.popup-btn:hover{box-shadow:0 0 40px rgba(198,255,0,.6);}
+
+footer{border-top:none;padding-top:38px;}
+footer::before{                                /* ↓ faixa xadrez preto e branco, como nos cantos das artes */
+  content:'';position:absolute;top:0;left:0;right:0;height:14px;
+  background:repeating-conic-gradient(#f4f4f4 0 25%,#0a0a0a 0 50%) 0 0/14px 14px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   10. CELULAR — tamanhos menores para caber nos cards de 2 colunas
+   ═══════════════════════════════════════════════════════════════════ */
+@media (max-width:640px){
+  .product-name{font-size:.68rem;padding:6px 10px;border-radius:14px;}
+  .u-price{gap:3px 6px;}
+  .u-price strong{font-size:.68rem;padding:3px 6px;}
+  .u-price strong:nth-of-type(2){font-size:.9rem;padding:8px 6px;}   /* ↓ tamanho do SUBTOTAL no celular */
+  .tot-val{font-size:1.6rem;}
+  .sum-total{padding:14px 16px;}
+  :root{--chamfer:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px));}
+}
+@media (max-width:480px){
+  .hero::before{top:62px;height:18px;width:30vw;}
+  .hero::after{height:22px;width:38vw;}
+}
 </style>
 </head>
 <body>
@@ -2013,58 +2252,47 @@ const DEFAULT_PRICING = {
   // ─── Pequena: Polaroide Pequena 5×7cm ─────────────────────
   Pequena: [
     {q:4, u:1.5},    
-    {q:16, u:1.13},
-    {q:32, u:0.82},
-    {q:48, u:0.73},
-    {q:64, u:0.71},
-    {q:80, u:0.69},
-    {q:96, u:0.68},
- 
+    {q:32, u:0.9},   
+    {q:48, u:0.81},  
+    {q:64, u:0.72},  
+    {q:80, u:0.7},  
+    {q:96, u:0.69},  
   ],
 
   // ─── MÉDIA: Polaroide Média 6×8,6cm ─────────────────
   media: [
     {q:3,  u:2.0},   
-    {q:9, u: 1.67},
-    {q:18, u: 1.12},
-    {q:27, u: 1},
-  
-    {q:54, u: 0.93},
-  
+    {q:18, u:1.67},  
+    {q:27, u:1.33},   
+    {q:36, u:1.17},   
+    {q:45, u:1.07},  
+    {q:54, u:1.0},    
+    {q:72, u:0.95},  
+    {q:81, u:0.90},  
   ],
 
   // ─── GRANDE: 7×10cm ───────────────────────
   grande: [
     {q:2,  u:2.5},  
-    {q:8, u: 2.25},
-    {q:16, u: 1.82},
-    {q:24, u: 1.25},
-    {q:32, u: 1.32},
-    {q:40, u: 1.37},
-   
+    {q:16, u:1.81},   
+    {q:24, u:1.75},   
+    {q:32, u:1.5},   
+    {q:40, u:1.31},   
+    {q:48, u:1.25},   
     
   ],
 
   // ─── PERSONALIZADA: 6,5×9cm ─────────────────────────
   personalizada: [
-    {q:3,   u:2.5},
-   {q:9, u: 1.67}, 
-   {q:18, u: 1.12}, 
-   
-   {q:36, u: 1}, 
-
+    {q:3,   u:3.0},
+    {q:6,   u:2.5},
+    {q:9,   u:2.22},
+    {q:18,  u:2.00},
+    {q:27,  u:1.78},
+    {q:36,  u:1.44},
+    {q:45,  u:1.33},
     
   ],
-
-  photocards: [
-    {q:2,   u:2.0},
-    {q:10, u: 1.8},
-    {q:20, u: 1.6},
-    {q:30, u: 1.3},
-    {q:50, u: 1},
-    {q:100, u: 0.9},
-
-    ],
 
   // ─── TIRINHAS — preço fixo por unidade ──────────────
     tp: [{q:1, u:5.00}],   
@@ -2103,7 +2331,14 @@ const DEFAULT_PRICING = {
       {q:1,   u:49.9},
     ],
 
-    
+    photocards: [
+      {q:3,   u:2.0},
+      {q:10,   u:1.80},
+      {q:20,   u:1.60},
+      {q:30,  u:1.30},
+      {q:50,  u:1.0},
+      {q:100,  u:0.90},
+    ],
 };
 
 let PRICING = LS.get('cgx_pricing') || JSON.parse(JSON.stringify(DEFAULT_PRICING));
