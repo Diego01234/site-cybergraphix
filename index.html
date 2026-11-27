@@ -2199,7 +2199,234 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 #impressao-module .field label{color:var(--dim)}#impressao-module input,#impressao-module select,#impressao-module .qty-in{border-radius:8px}#impressao-module .btn-toggle-tables,#impressao-module .client-mode-bar,#impressao-module .enc-mode-bar{border-radius:9px}
 #impressao-module .sim-cart-panel,#impressao-module .sim-cart-fab{display:none!important}
 @media(max-width:980px){.cg-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.cg-tabs-wrap{top:52px;padding:8px}.cg-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.cg-tab{font-size:.66rem;padding:9px 6px;min-height:44px}#impressao-module section{padding:34px 12px}}
-</style></head>
+</style><style>
+/* ═══════════════════════════════════════════════════════════════════
+   🐺 CYBER SKIN × ABA "IMPRESSÃO E ENCADERNAÇÃO"
+   ───────────────────────────────────────────────────────────────────
+   Leva para a aba de Impressão o MESMO visual da aba "Quadros, Chaveiros
+   e Presentes": verde-limão, cards metálicos com canto cortado, faixa
+   listrada no topo, títulos em "pílula" cinza e preços em etiquetas.
+
+   ► SÓ ESTILO: nenhum HTML, JavaScript, preço ou nome foi alterado.
+   ► Tudo está limitado a #impressao-module (as outras abas não mudam).
+   ► Este bloco fica NO FIM do <head> de propósito (vence os de cima).
+   ► Para voltar ao visual anterior da aba: apague este bloco inteiro.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── 1. CORES: o módulo deixa de usar o ciano antigo e herda as cores da marca ─── */
+#impressao-module{
+  --bg:#07080a;--bg2:#0d0f12;
+  --cyan:#c6ff00;            /* ↓ ex-ciano → VERDE-LIMÃO da marca */
+  --mag:#c04dff;             /* ↓ ex-magenta → roxo */
+  --yel:#ff6a1f;             /* ↓ ex-amarelo → laranja */
+  --purp:#9b00ff;--grn:#7dff4f;
+  --w:#f2f4f5;--dim:#aab2b9;
+  --gb:rgba(198,255,0,.04);
+  --bc:rgba(198,255,0,.24);--bm:rgba(192,77,255,.32);
+}
+
+/* ─── 2. TÍTULOS DA ABA ─── */
+#impressao-module .sec-eye{opacity:1;}   /* a "pílula" cinza vem da regra global; aqui só tiro a transparência antiga */
+
+/* ─── 3. PAINEL PRINCIPAL (calculadora) — igual ao painel escuro com canto cortado ─── */
+#impressao-module .mod-box{
+  background:linear-gradient(145deg,#15181c,#0b0c0e);
+  border:none;border-radius:0;
+  clip-path:var(--chamfer);
+  box-shadow:inset 0 0 0 1px var(--bc);
+  padding:30px clamp(16px,2.5vw,26px) 24px;
+}
+#impressao-module .mod-box:before{       /* ↓ faixa listrada limão/preto no topo */
+  height:6px;border-radius:0;
+  background:repeating-linear-gradient(-45deg,var(--lime) 0 8px,var(--ink) 8px 16px);
+}
+/* ↓ "🖨️ IMPRESSÃO" vira título de grupo: Orbitron limão + linha que some */
+#impressao-module .mod-head{
+  display:flex;align-items:center;gap:12px;
+  font-family:'Orbitron',monospace;font-size:1rem;letter-spacing:.12em;
+  color:var(--lime);text-shadow:0 0 16px var(--lime);
+}
+#impressao-module .mod-head:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--lime),transparent);opacity:.55;}
+
+/* ─── 4. QUANTIDADE DE PÁGINAS — mini card metálico (igual aos cards de produto) ─── */
+#impressao-module .field{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--metal1) 0%,#cfd2d5 55%,var(--metal2) 100%);
+  clip-path:var(--chamfer);
+  padding:22px 16px 16px;
+}
+#impressao-module .field:after{          /* ↓ faixa listrada no topo do card */
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,var(--lime) 7px 14px);
+}
+#impressao-module .field label{color:#2b3036;font-family:'Poppins',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.08em;}
+#impressao-module .qty-btn{background:var(--ink);border:none;color:var(--lime);}
+#impressao-module .qty-btn:hover{background:var(--lime);color:var(--ink);box-shadow:none;}
+#impressao-module .qty-in{background:#fff;border:2px solid var(--ink);color:var(--ink);font-weight:700;border-radius:0;}
+#impressao-module .qty-in:focus{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--lime);}
+
+/* ─── 5. BARRAS DE ESCOLHA (Cliente comum/Universitário · Só impressão/+ encadernação) — pílulas ─── */
+#impressao-module .client-mode-bar,
+#impressao-module .enc-mode-bar{
+  gap:4px;padding:4px;background:#0a0a0a;border:2px solid #2b2b2b;border-radius:999px;
+}
+#impressao-module .cmode-btn,
+#impressao-module .enc-mode-btn{border-radius:999px;font-family:'Poppins',sans-serif;font-weight:700;color:#aab2b9;}
+#impressao-module .cmode-btn:not(.active):hover,
+#impressao-module .enc-mode-btn:not(.active):hover{background:rgba(255,255,255,.07);}
+#impressao-module .cmode-btn.active.comum,
+#impressao-module .enc-mode-btn.active{background:var(--lime);color:var(--ink);}
+#impressao-module .cmode-btn.active.univ{background:#c04dff;color:#fff;}   /* ↓ universitário = roxo (como nas artes) */
+
+#impressao-module .univ-banner{background:rgba(192,77,255,.09);border:1px solid rgba(192,77,255,.4);border-left:4px solid #c04dff;}
+#impressao-module .univ-banner-title{color:#e2b8ff;font-family:'Poppins',sans-serif;font-weight:800;}
+#impressao-module .univ-banner-text{color:rgba(242,244,245,.8);}
+#impressao-module .univ-banner-text strong{color:#e2b8ff;}
+#impressao-module .univ-below{color:#ffb27a;}
+
+/* ─── 6. CARDS DO TIPO DE IMPRESSÃO — mesmo molde do .product-card ─── */
+#impressao-module .price-cards-label{color:#c9d0d6;font-family:'Poppins',sans-serif;font-weight:600;}
+#impressao-module .price-cards{gap:14px;}
+#impressao-module .pcard-wrap{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,var(--metal1) 0%,#cfd2d5 55%,var(--metal2) 100%);   /* ↓ cinza metálico */
+  clip-path:var(--chamfer);
+  padding:20px 14px 14px;
+}
+#impressao-module .pcard-wrap:before{    /* ↓ barra lateral escura */
+  content:'';position:absolute;top:0;left:0;width:5px;height:100%;
+  background:linear-gradient(to bottom,var(--ink),var(--pill));
+}
+#impressao-module .pcard-wrap:after{     /* ↓ faixa listrada no topo */
+  content:'';position:absolute;top:0;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,var(--lime) 7px 14px);
+}
+/* ↓ área clicável (o "botão" de seleção): branca e tracejada; selecionada = borda preta + anel limão */
+#impressao-module .pcard-inner{
+  background:rgba(255,255,255,.5);
+  border:2px dashed rgba(0,0,0,.3);border-radius:0;
+  padding:12px 12px 12px 16px;
+}
+#impressao-module .pcard:hover .pcard-inner{background:#fff;border-color:rgba(0,0,0,.55);}
+#impressao-module .pcard input:checked ~ .pcard-inner{
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:0 0 0 4px var(--lime);
+}
+@keyframes imp-cardSelect{
+  0%{transform:scale(1);box-shadow:0 0 0 0 rgba(198,255,0,.9);}
+  40%{transform:scale(1.025);box-shadow:0 0 0 9px rgba(198,255,0,.35);}
+  100%{transform:scale(1);box-shadow:0 0 0 4px var(--lime);}
+}
+/* ↓ etiqueta "✓ SELECIONADO" */
+#impressao-module .pcard-inner:after{top:-2px;right:-2px;background:var(--ink);color:var(--lime);font-family:'Poppins',sans-serif;font-weight:700;}
+/* ↓ barra colorida lateral: COLORIDA = arco-íris · P&B = preto→cinza */
+#impressao-module .pcard-wrap.color .pcard-inner:before{width:6px;left:-2px;top:-2px;bottom:-2px;background:linear-gradient(to bottom,#ff3d8b,#9b00ff,var(--lime));}
+#impressao-module .pcard-wrap.pb .pcard-inner:before{width:6px;left:-2px;top:-2px;bottom:-2px;background:linear-gradient(to bottom,#0a0a0a,#7a828a);}
+
+/* ↓ NOME = "pílula" cinza-escuro com texto branco (como "4 PHOTOCARDS") */
+#impressao-module .pcard-name{
+  display:inline-block;max-width:100%;
+  background:var(--pill);color:#fff;border:2px solid #2b2b2b;border-radius:18px;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.02em;line-height:1.25;padding:6px 14px;
+}
+/* ↓ etiqueta COLORIDA / PRETO E BRANCO */
+#impressao-module .cor-tag{display:block;width:max-content;max-width:100%;margin-top:8px;font-family:'Poppins',sans-serif;font-weight:800;border-radius:999px;padding:4px 12px;}
+#impressao-module .cor-tag.color{background:linear-gradient(90deg,#ff3d8b,#c04dff,var(--lime));color:var(--ink);}
+#impressao-module .cor-tag.pb{background:var(--ink);color:#fff;}
+
+/* ↓ PREÇOS: preço/pág = etiqueta preta com número limão · TOTAL = etiqueta LIMÃO com número preto */
+#impressao-module .pcard-prices{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+#impressao-module .pcard-unit{
+  display:inline-block;background:var(--ink);color:var(--lime);font-size:.85rem;padding:4px 12px;
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+}
+#impressao-module .pcard-total{
+  display:inline-block;background:var(--lime);color:var(--ink);text-shadow:none;font-size:1.3rem;padding:8px 16px;text-align:center;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+#impressao-module .pcard-per{color:#2b3036;font-family:'Poppins',sans-serif;font-weight:600;font-size:.72rem;}
+#impressao-module .pcard-enc-line{color:#4a2a6a;font-family:'Poppins',sans-serif;font-weight:600;}
+
+/* ↓ BOTÕES DO CARD: carrinho = preto com texto limão · enviar = verde WhatsApp (igual à aba de produtos) */
+#impressao-module .pcard-actions{margin-top:12px;}
+#impressao-module .cart-item-btn{background:var(--ink);color:var(--lime);box-shadow:none;}
+#impressao-module .cart-item-btn:hover{background:var(--lime);color:var(--ink);box-shadow:none;}
+#impressao-module .cart-item-btn.in-cart{background:linear-gradient(90deg,#00c853,var(--lime));color:var(--ink);}   /* ↓ já está no carrinho = verde */
+#impressao-module .cart-item-btn.update{background:linear-gradient(90deg,#ff6a1f,#ffd000);color:var(--ink);}      /* ↓ quantidade mudou = laranja */
+
+/* ─── 7. FAIXA APLICADA · EXPORTAR · AVISO DO PDF ─── */
+#impressao-module .tier-line{color:#c9d0d6;font-family:'Poppins',sans-serif;font-weight:600;}
+#impressao-module .btn-export{
+  color:#fff;background:linear-gradient(90deg,#25D366,#128C7E);border:none;
+  font-family:'Orbitron',monospace;font-weight:700;font-size:.72rem;padding:13px 22px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);box-shadow:0 0 20px rgba(37,211,102,.35);
+}
+#impressao-module .btn-export:hover{background:linear-gradient(90deg,#25D366,#128C7E);box-shadow:0 0 40px rgba(37,211,102,.6);}
+/* ↓ aviso: caixa preta com borda limão (igual ao aviso de desconto dos cards) */
+#impressao-module .pdf-note{background:var(--ink);border:1px solid rgba(198,255,0,.45);border-left:4px solid var(--lime);color:#e8ecef;font-family:'Poppins',sans-serif;font-weight:500;}
+#impressao-module .pdf-note strong{color:var(--lime);}
+
+/* ─── 8. TABELAS DE PREÇOS — cards metálicos com canto cortado ─── */
+#impressao-module .btn-toggle-tables{                                    /* ↓ botão pílula limão */
+  border-radius:999px;font-family:'Poppins',sans-serif;
+  background:var(--lime);color:var(--ink);border:none;box-shadow:0 0 24px rgba(198,255,0,.3);
+}
+#impressao-module .btn-toggle-tables:hover{background:var(--lime);color:var(--ink);box-shadow:0 0 40px rgba(198,255,0,.6);}
+#impressao-module .btn-toggle-tables.open{background:transparent;color:var(--mag);border:2px solid var(--mag);box-shadow:none;}
+#impressao-module .btn-toggle-tables.open:hover{background:var(--mag);color:#fff;box-shadow:none;}
+
+#impressao-module .ptable-card{
+  background:linear-gradient(150deg,var(--metal1) 0%,#cfd2d5 55%,var(--metal2) 100%);
+  border:none;border-radius:0;box-shadow:none;clip-path:var(--chamfer);
+  padding:26px 20px 20px 24px;
+}
+#impressao-module .ptable-card:before{width:5px;border-radius:0;background:linear-gradient(to bottom,var(--ink),var(--pill));}
+#impressao-module .ptable-card:after{height:6px;background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,var(--lime) 7px 14px);}
+#impressao-module .ptable-card.mag:before{background:linear-gradient(to bottom,var(--ink),#ff6a1f);}
+#impressao-module .ptable-card.mag:after{background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,#ff6a1f 7px 14px);}     /* ↓ encadernação = faixa laranja */
+#impressao-module .ptable-card.purp:before{background:linear-gradient(to bottom,var(--ink),#c04dff);}
+#impressao-module .ptable-card.purp:after{background:repeating-linear-gradient(-45deg,var(--ink) 0 7px,#c04dff 7px 14px);}   /* ↓ universitário = faixa roxa */
+#impressao-module .ptable-name{
+  display:inline-block;max-width:100%;background:var(--pill);color:#fff;border:2px solid #2b2b2b;border-radius:18px;
+  font-family:'Poppins',sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.02em;line-height:1.25;padding:8px 16px;
+}
+#impressao-module .ptable{background:transparent;color:var(--ink);}
+#impressao-module .ptable th{background:var(--pill);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;border-bottom:none;}
+#impressao-module .ptable.mag th{background:#4a3322;color:#ffb27a;}
+#impressao-module .ptable.purp th{background:#3d2b55;color:#e2b8ff;}
+#impressao-module .ptable td{color:#1b1f24;border-bottom:1px solid rgba(0,0,0,.12);font-family:'Poppins',sans-serif;font-weight:500;}
+#impressao-module .ptable tr:hover td{background:rgba(0,0,0,.06);}
+#impressao-module .ptag,
+#impressao-module .ptag-mag,
+#impressao-module .ptag-purp{color:var(--ink);font-weight:800;}
+#impressao-module .ptable tr.active-row td{background:var(--lime);color:var(--ink);font-weight:800;}   /* ↓ faixa em uso = limão */
+#impressao-module .info-box{background:var(--ink);border-left:4px solid var(--lime);color:#cfd5da;font-family:'Poppins',sans-serif;}
+#impressao-module .info-box strong{color:var(--lime);}
+#impressao-module .info-box.purp{background:var(--ink);border-left-color:#c04dff;}
+#impressao-module .info-box.purp strong{color:#e2b8ff;}
+
+/* ─── 9. CELULAR — tamanhos menores para caber 2 cards por linha ─── */
+@media(max-width:700px){
+  #impressao-module .price-cards{gap:10px;}
+  #impressao-module .pcard-wrap{padding:18px 8px 10px;}
+  #impressao-module .pcard-inner{padding:10px 8px 10px 12px;}
+  #impressao-module .pcard-prices{align-items:flex-start;}
+  #impressao-module .pcard-name{font-size:.68rem;padding:5px 10px;border-radius:14px;}
+  #impressao-module .cor-tag{font-size:.6rem;padding:3px 9px;}
+  #impressao-module .pcard-unit{font-size:.72rem;padding:3px 9px;}
+  #impressao-module .pcard-total{font-size:1rem;padding:7px 10px;}
+  #impressao-module .ptable-name{font-size:.78rem;padding:6px 12px;}
+}
+@media(max-width:600px){
+  #impressao-module .mod-box{padding:26px 12px 18px;}
+  #impressao-module .ptable-card{padding:24px 12px 16px 16px;}
+}
+
+/* ↓ NAV sem os menus: mantém a mesma altura de antes para as abas fixas não mudarem de posição */
+nav{min-height:54px;}
+@media(max-width:600px){nav{min-height:50px;}}
+</style>
+</head>
 <body>
 <!-- NAV -->
 <nav>
@@ -2214,54 +2441,24 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
        Para adicionar links à DIREITA (seções desta página):
          edite a div.nav-links abaixo.
        ════════════════════════════════════════════════════ -->
-<!-- ESQUERDA: menu dropdown "Mais Sites" -->
-<!-- Funciona em desktop e mobile. Para adicionar mais sites:
-       copie um <a class="mais-sites-item"> dentro de .mais-sites-dropdown -->
-<div class="nav-left">
-<div class="mais-sites-wrap" id="maisSitesWrap">
-<!-- Botão que abre o menu -->
-<button aria-expanded="false" class="mais-sites-btn" onclick="toggleMaisSites(event)">
-        Mais Sites <span class="mais-sites-arrow">▾</span>
-</button>
-<!-- Menu dropdown — adicione <a> aqui para novos sites -->
-<div class="mais-sites-dropdown" id="maisSitesDropdown">
-<!-- ↓ ADICIONE MAIS LINKS AQUI — copie o bloco abaixo para cada novo site -->
-<a class="mais-sites-item" href="https://diego01234.github.io/cyber-impressao/" target="_blank">
-          📄 Impressões Apostilas
-        </a>
-<!-- ↑ FIM DOS LINKS — adicione novos sites antes desta linha -->
-</div>
-</div>
-</div>
+<!-- ↓ Colunas laterais VAZIAS (mantêm a logo centralizada no grid de 3 colunas) -->
+<div class="nav-left"></div>
 <!-- CENTRO: logo da marca -->
 <div class="nav-brand">CYBER <span style="color:var(--mag)">GRAPHIX</span></div>
-<!-- ═══════════════════════════════════════════════════
-       DIREITA: navegação interna + auth + admin
-       Funciona em desktop e mobile via dropdown "Menu".
+<div class="nav-links"></div>
+</nav>
+<div class="cg-tabs-wrap">
+  <div aria-label="Navegação principal" class="cg-tabs" role="tablist">
+    <button aria-selected="true" class="cg-tab active" data-view="inicio" id="tab-inicio" role="tab" type="button">⌂  Início</button>
+    
+    <button aria-selected="false" class="cg-tab" data-view="simulador" id="tab-simulador" role="tab" type="button">◈  Simulador de Preços</button>
 
-       ► Para adicionar seções novas ao menu de navegação:
-         copie um <a class="nav-menu-item"> dentro de
-         .nav-menu-dropdown e aponte o href para o id
-         da seção (ex: href="#minhasecao")
-
-       ► O botão ADMIN e a barra de autenticação ficam
-         fora do dropdown — sempre visíveis na nav.
-         Não mova esses elementos para dentro do dropdown.
-       ═══════════════════════════════════════════════════ -->
-<div class="nav-links">
-<!-- Dropdown "Menu" com links internos do site -->
-<!-- Mesma lógica do "Mais Sites" — abre/fecha pelo JS toggleNavMenu() -->
-<div class="nav-menu-wrap" id="navMenuWrap">
-<!-- Botão que abre o menu de navegação -->
-<!-- ↓ Para mudar o texto/ícone do botão, edite aqui -->
-<button aria-expanded="false" class="nav-menu-btn" onclick="toggleNavMenu(event)">
-        Menu <span class="nav-menu-arrow">▾</span>
-</button>
-<!-- Dropdown com links internos -->
-<div class="nav-menu-dropdown" id="navMenuDropdown"><a class="nav-menu-item" href="#produtos" onclick="activateCyberView('produtos');closeNavMenu();return false">▧ Produtos</a><a class="nav-menu-item" href="#impressao" onclick="activateCyberView('impressao');closeNavMenu();return false">▤ Impressão e Encadernação</a><a class="nav-menu-item" href="#simulador" onclick="activateCyberView('simulador');closeNavMenu();return false">◈ Simulador de Preços</a><a class="nav-menu-item" href="#pedido" onclick="activateCyberView('pedido');closeNavMenu();return false">🛒 Meu Pedido</a><a class="nav-menu-item" href="#contato" onclick="activateCyberView('contato');closeNavMenu();return false">✉ Contato</a></div>
-</div>
-</div>
-</nav><div class="cg-tabs-wrap"><div aria-label="Navegação principal" class="cg-tabs" role="tablist"><button aria-selected="true" class="cg-tab active" data-view="inicio" id="tab-inicio" role="tab" type="button">⌂  Início</button><button aria-selected="false" class="cg-tab" data-view="produtos" id="tab-produtos" role="tab" type="button">▧  Quadros, Chaveiros e Presentes</button><button aria-selected="false" class="cg-tab" data-view="impressao" id="tab-impressao" role="tab" type="button">▤  Impressão e Encadernação</button><button aria-selected="false" class="cg-tab" data-view="simulador" id="tab-simulador" role="tab" type="button">◈  Simulador de Preços</button><button aria-selected="false" class="cg-tab" data-view="pedido" id="tab-pedido" role="tab" type="button">🛒  Meu Pedido</button><button aria-selected="false" class="cg-tab" data-view="contato" id="tab-contato" role="tab" type="button">✉  Contato</button></div></div><div aria-labelledby="tab-inicio" class="cg-view active" id="cg-view-inicio" role="tabpanel"><section class="hero">
+    <button aria-selected="false" class="cg-tab" data-view="produtos" id="tab-produtos" role="tab" type="button">▧  Quadros, Chaveiros e Presentes</button>
+    <button aria-selected="false" class="cg-tab" data-view="impressao" id="tab-impressao" role="tab" type="button">▤  Impressão e Encadernação</button>
+    
+    <button aria-selected="false" class="cg-tab" data-view="pedido" id="tab-pedido" role="tab" type="button">🛒  Meu Pedido</button>
+    <button aria-selected="false" class="cg-tab" data-view="contato" id="tab-contato" role="tab" type="button">✉  Contato</button>
+  </div></div><div aria-labelledby="tab-inicio" class="cg-view active" id="cg-view-inicio" role="tabpanel"><section class="hero">
 <div class="hero-glow"></div><div class="hero-glow2"></div>
 <div class="floating-cards">
 <div class="f-card"><div class="inner">📸</div></div>
@@ -2299,7 +2496,7 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 <p class="scroll-hint">↓ role para montar seu pedido ↓</p>
 </section></div><div aria-labelledby="tab-produtos" class="cg-view" id="cg-view-produtos" role="tabpanel"><section id="calculator">
 <div class="container">
-<p class="sec-eye">// módulo 02</p>
+<p class="sec-eye">// módulo Personalizados</p>
 <h2 class="sec-title">Calculadora de Pedido</h2>
 <div class="divider"><span>◈ preço cai automaticamente com a quantidade ◈</span></div>
 <!-- ↓ Os blocos (Polaroides / Quadros / Outros) são gerados pelo JS renderProducts() a partir de GROUPS -->
@@ -2307,7 +2504,7 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 </div>
 </section></div><div aria-labelledby="tab-impressao" class="cg-view" id="cg-view-impressao" role="tabpanel"><div id="impressao-module"><section id="imp-calculadora">
 <div class="container">
-<p class="sec-eye">// módulo 01 — calculadora</p>
+<p class="sec-eye">// módulo Impressão de Apostilas</p>
 <h2 class="sec-title">Monte seu Pedido</h2>
 <div class="divider"><span>◈ informe as páginas do seu PDF · escolha o tipo · preço em tempo real ◈</span></div>
 <div class="mod-box">
@@ -2355,7 +2552,7 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 </div>
 </section><section id="imp-precos">
 <div class="container">
-<p class="sec-eye">// módulo 02 — tabelas de preços</p>
+<p class="sec-eye">// módulo tabelas de preços</p>
 <h2 class="sec-title">Tabelas de Preços</h2>
 <div class="divider"><span>◈ quanto mais você imprime, mais barato fica ◈</span></div>
 <button aria-expanded="false" class="btn-toggle-tables" id="imp-btnTables" onclick="imp_toggleTables()">▼ MOSTRAR TABELAS DE PREÇOS</button>
@@ -2492,7 +2689,7 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 </div>
 </section></div><div aria-labelledby="tab-pedido" class="cg-view" id="cg-view-pedido" role="tabpanel"><section id="resumo">
 <div class="container">
-<p class="sec-eye">// módulo 03</p>
+<p class="sec-eye">// módulo carrinho</p>
 <h2 class="sec-title">RESUMO DO SEU PEDIDO</h2>
 <div class="divider"><span>◈ seu pedido a ser trasmitir para o Whatsapp do Diego ◈</span></div>
 <p class="sum-title">▶ RESUMO DO SEU PEDIDO</p>
