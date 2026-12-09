@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Cyber Graphix | Quadros, Chaveiros, Impressão &amp; Encadernação</title>
+<title>🎄 Promoção de Natal | Cyber Graphix</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Share+Tech+Mono&amp;family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -2426,8 +2426,104 @@ footer::before{                                /* ↓ faixa xadrez preto e branc
 nav{min-height:54px;}
 @media(max-width:600px){nav{min-height:50px;}}
 </style>
+<style>
+/* ═══════════════════════════════════════════════════════════════════
+   🎄 TEMA DE NATAL × CYBERPUNK — Cyber Graphix
+   ───────────────────────────────────────────────────────────────────
+   ► SÓ ESTILO + selo de promoção. Preços, carrinho e WhatsApp não mudam.
+   ► Este bloco fica NO FIM do <head> de propósito (vence os de cima).
+   ► Para voltar ao visual anterior: apague este bloco inteiro
+     (e o bloco "PROMO NATAL" no JS, se quiser remover os selos DE/POR).
+   ► Para mudar as cores do Natal, edite as variáveis logo abaixo.
+   ═══════════════════════════════════════════════════════════════════ */
+:root{
+  --lime:#ff2e44;            /* ↓ VERMELHO NATAL neon (era o limão: etiquetas, botões, faixas) */
+  --cyan:#35ff8a;            /* ↓ VERDE NATAL neon */
+  --mag:#ffd54a;             /* ↓ DOURADO */
+  --yel:#ffd54a;
+  --grn:#35ff8a;
+  --bg:#050a0c;--bg2:#0a1210;--bg3:#101a16;
+  --bc:rgba(53,255,138,.26);--bm:rgba(255,213,74,.34);
+  --gb:rgba(53,255,138,.04);--gm:rgba(255,46,68,.06);
+}
+html{scrollbar-color:#ff2e44 #07100d;}
+body::after{background-image:linear-gradient(rgba(53,255,138,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,68,.03) 1px,transparent 1px);}
+nav{border-bottom:2px solid #ff2e44;}
+.nav-brand{background:linear-gradient(90deg,#fff,#ff2e44,#35ff8a);-webkit-background-clip:text;background-clip:text;}
+.hero-glow{background:radial-gradient(circle,rgba(255,46,68,.13) 0%,transparent 65%);}
+.hero-glow2{background:radial-gradient(circle,rgba(53,255,138,.13) 0%,transparent 65%);}
+.logo{filter:drop-shadow(3px 3px 0 rgba(255,46,68,.6)) drop-shadow(0 0 26px rgba(53,255,138,.25));}
+.hero-badges .hero-badge:first-child span{color:#ffd54a;}
+.btn-primary{box-shadow:0 0 32px rgba(255,46,68,.45);color:#fff;}
+.btn-primary:hover{box-shadow:0 0 60px rgba(255,46,68,.75),0 0 100px rgba(53,255,138,.3);}
+.sec-title::after{background:linear-gradient(90deg,#ff2e44,#ffd54a,#35ff8a);}
+/* tabela/cards: texto que ficava preto sobre o limão agora fica BRANCO sobre o vermelho */
+.sim-total-val,.sim-add-btn,.sum-total .tot-lbl,.sum-total .tot-val,.sim-cart-total,.sim-cart-title,.sim-cart-close,
+.u-price strong:nth-of-type(2),.popup-btn,.sim-cart-fab,.sum-pending-btn,.btn-primary,.logo-sub{color:#fff;}
+.sim-cart-fab,.sim-cart-header{background:linear-gradient(90deg,#ff2e44,#c1121f);}
+.sim-cart-total,.sum-total{background:linear-gradient(90deg,#ff2e44,#c1121f);}
+.sim-add-btn,.popup-btn,.sum-pending-btn{background:linear-gradient(90deg,#ff2e44,#c1121f);}
+.logo-sub{background:linear-gradient(90deg,#ff2e44,#c1121f);}
+.sim-row.selected{border-color:#ff2e44;box-shadow:inset 5px 0 0 #ff2e44;}
+.qty-btn{color:#ff2e44;}
+.qty-btn:hover{background:#ff2e44;color:#fff;}
+.qty-in:focus{box-shadow:0 0 0 3px #ff2e44;}
+.cart-item-btn{color:#ff6a78;}
+.cart-item-btn:hover{background:#ff2e44;color:#fff;}
+.cart-item-btn.in-cart{background:linear-gradient(90deg,#00c853,#35ff8a);color:#04140a;}
+/* faixas listradas: vermelho e verde (bengala de Natal) */
+.product-card::after,.mod-box:before,.popup-box::before{background:repeating-linear-gradient(-45deg,#ff2e44 0 8px,#f2f4f5 8px 16px,#00c853 16px 24px,#f2f4f5 24px 32px);}
+#impressao-module{--cyan:#35ff8a;--mag:#ffd54a;--yel:#ffd54a;--grn:#35ff8a;--bc:rgba(53,255,138,.26);--bm:rgba(255,213,74,.34);}
+#impressao-module .pcard-total,#impressao-module .btn-toggle-tables{color:#fff;background:linear-gradient(90deg,#ff2e44,#c1121f);}
+#impressao-module .cmode-btn.active.comum,#impressao-module .enc-mode-btn.active{background:#ff2e44;color:#fff;}
+#impressao-module .ptable tr.active-row td{background:#ff2e44;color:#fff;}
+footer::before{background:repeating-linear-gradient(-45deg,#ff2e44 0 14px,#f4f4f4 14px 28px,#00c853 28px 42px,#f4f4f4 42px 56px);}
+
+/* ─── ❄ NEVE (gerada pelo JS "PROMO NATAL"; some se o cliente prefere menos movimento) ─── */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9996;overflow:hidden;}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;text-shadow:0 0 8px rgba(255,255,255,.7);animation:snowFall linear infinite;}
+@keyframes snowFall{to{transform:translateY(110vh) translateX(40px);}}
+@media (prefers-reduced-motion:reduce){#snow{display:none;}}
+
+/* ─── 🎄 PISCA-PISCA no topo da página ─── */
+.xmas-lights{position:fixed;top:0;left:0;right:0;height:10px;z-index:9995;pointer-events:none;display:flex;justify-content:space-around;}
+.xmas-lights i{width:8px;height:8px;border-radius:50%;margin-top:1px;animation:bulb 1.6s ease-in-out infinite;}
+.xmas-lights i:nth-child(4n+1){background:#ff2e44;box-shadow:0 0 10px #ff2e44;}
+.xmas-lights i:nth-child(4n+2){background:#35ff8a;box-shadow:0 0 10px #35ff8a;animation-delay:.4s;}
+.xmas-lights i:nth-child(4n+3){background:#ffd54a;box-shadow:0 0 10px #ffd54a;animation-delay:.8s;}
+.xmas-lights i:nth-child(4n){background:#6ecbff;box-shadow:0 0 10px #6ecbff;animation-delay:1.2s;}
+@keyframes bulb{0%,100%{opacity:1;}50%{opacity:.25;}}
+
+/* ─── 🎁 FAIXA "PROMOÇÃO DE NATAL" no hero ─── */
+.xmas-banner{display:inline-block;margin:0 0 16px;padding:8px 26px;font-family:'Orbitron',monospace;font-weight:900;font-size:clamp(.8rem,3vw,1.1rem);letter-spacing:.2em;color:#fff;
+  background:linear-gradient(90deg,#c1121f,#ff2e44,#c1121f);border:2px solid #ffd54a;box-shadow:0 0 30px rgba(255,46,68,.55);
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);animation:fadeUp .6s ease .05s both;}
+
+/* ═══════════════════════════════════════════════════════════════════
+   🏷️ SELO DE PROMOÇÃO — "DE: R$ ##,##"  →  "POR: R$ ##,##"
+   Aparece em cada card que tiver valor em PROMO_NATAL (no JS).
+   ═══════════════════════════════════════════════════════════════════ */
+.promo-box{position:relative;margin:8px 0 12px;padding:12px 12px 10px;background:#0a0a0a;border:2px solid #ff2e44;border-left:6px solid #ffd54a;box-shadow:0 0 18px rgba(255,46,68,.35);}
+.promo-flag{display:inline-block;margin-bottom:8px;padding:3px 10px;font-family:'Poppins',sans-serif;font-weight:800;font-size:.62rem;letter-spacing:.08em;color:#fff;background:#c1121f;border-radius:999px;}
+.promo-off{position:absolute;top:-12px;right:-8px;padding:6px 10px;font-family:'Orbitron',monospace;font-weight:900;font-size:.78rem;color:#0a0a0a;background:#ffd54a;border-radius:50%;transform:rotate(10deg);box-shadow:0 0 16px rgba(255,213,74,.7);}
+.promo-de{font-family:'Share Tech Mono',monospace;font-size:.95rem;color:#aab2b9;}
+.promo-de s{color:#ff6a78;text-decoration-thickness:3px;font-weight:700;}                     /* ↓ preço ANTIGO riscado */
+.promo-por{font-family:'Poppins',sans-serif;font-weight:700;font-size:.8rem;color:#fff;margin-top:2px;}
+.promo-por strong{display:inline-block;margin-left:4px;font-family:'Orbitron',monospace;font-weight:900;font-size:1.55rem;color:#ffd54a;text-shadow:0 0 16px rgba(255,213,74,.6);}  /* ↓ preço NOVO em dourado */
+.promo-from{font-size:.62rem;color:#aab2b9;font-weight:600;}
+@media(max-width:640px){
+  .promo-box{padding:10px 8px 8px;}
+  .promo-flag{font-size:.54rem;padding:3px 7px;}
+  .promo-de{font-size:.78rem;}
+  .promo-por{font-size:.68rem;}
+  .promo-por strong{font-size:1.15rem;}
+  .promo-off{font-size:.66rem;padding:5px 7px;right:-4px;}
+}
+</style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
 <!-- NAV -->
 <nav>
 <!-- ════════════════════════════════════════════════════
@@ -2461,14 +2557,18 @@ nav{min-height:54px;}
   </div></div><div aria-labelledby="tab-inicio" class="cg-view active" id="cg-view-inicio" role="tabpanel"><section class="hero">
 <div class="hero-glow"></div><div class="hero-glow2"></div>
 <div class="floating-cards">
-<div class="f-card"><div class="inner">📸</div></div>
-<div class="f-card"><div class="inner">⚡</div></div>
-<div class="f-card"><div class="inner">🖼️</div></div>
+<div class="f-card"><div class="inner">🎁</div></div>
+<div class="f-card"><div class="inner">🎄</div></div>
+<div class="f-card"><div class="inner">⭐</div></div>
 </div>
-<p class="brand-tag">[ sistema de pedidos v3.0 ]</p>
+<!-- ↓ FAIXA DA CAMPANHA — edite o texto aqui -->
+<div class="xmas-banner">🎄 PROMOÇÃO DE NATAL 🎄</div>
+<p class="brand-tag">[ sistema de pedidos v3.0 · edição natal ]</p>
 <div class="logo">Cyber Graphix</div>
-<div class="logo-sub">presentes impressos</div>
+<div class="logo-sub">presentes de natal</div>
 <div class="hero-badges">
+<!-- ↓ Aviso da promoção (edite a data de validade aqui) -->
+<div class="hero-badge hero-badge--warn"><span>🎁 PROMOÇÃO DE NATAL: VEJA OS PREÇOS "DE → POR" NOS ITENS</span></div>
 <div class="hero-badge"><span>⚡ QUANTO MAIS VOCÊ PEDE, MAIS BARATO FICA ⚡</span></div>
 <div class="hero-badge hero-badge--mag"><span>📸 IMPRESSÕES FOTOGRÁFICAS, QUADROS E CHAVEIROS</span></div>
 <div class="hero-badge hero-badge--warn"><span>🔒 CONFECÇÃO SOMENTE APÓS PAGAMENTO 100% VIA PIX</span></div>
@@ -2995,11 +3095,11 @@ const GROUPS = [
 //   tk:   chave que liga este produto à tabela de preços
 // ═══════════════════════════════════════════════════════
 const PRODUCTS = [
-  {id:'Pequena',    name:'POLAROIDE PEQUENA',            full:'Polaroide Pequena',            size:'5×7cm · foto 4,2×5cm',      icon:'📷',group:'polaroides', tk:'Pequena',         min:4},
-  {id:'media',   name:'POLAROIDE MÉDIA',           full:'Polaroide Média',           size:'6×8,6cm · foto 5,1×6,2cm',  icon:'🖼️',group:'polaroides', tk:'media',        min:3 },
-  {id:'grande',  name:'POLAROIDE GRANDE',         full:'Polaroide Grande',         size:'7×10cm · foto 6×7cm',        icon:'✨',group:'polaroides', tk:'grande',       min:2 },
+  {id:'Pequena',    name:'POLAROIDE PEQUENA',            full:'Polaroide Pequena',            size:'5×7cm · foto 4,2×5cm',      icon:'📷',group:'polaroides', tk:'Pequena',         min:16},
+  {id:'media',   name:'POLAROIDE MÉDIA',           full:'Polaroide Média',           size:'6×8,6cm · foto 5,1×6,2cm',  icon:'🖼️',group:'polaroides', tk:'media',        min:9 },
+  {id:'grande',  name:'POLAROIDE GRANDE',         full:'Polaroide Grande',         size:'7×10cm · foto 6×7cm',        icon:'✨',group:'polaroides', tk:'grande',       min:8 },
 
-  {id:'custom',  name:'POLAROIDE PERSONALIZADA',   full:'Polaroide Personalizada',   size:'6,5×9cm · foto 5,6×6,4cm',  icon:'🎨',group:'polaroides', tk:'personalizada',min:3 },
+  {id:'custom',  name:'POLAROIDE PERSONALIZADA',   full:'Polaroide Personalizada',   size:'6,5×9cm · foto 5,6×6,4cm',  icon:'🎨',group:'polaroides', tk:'personalizada',min:9 },
   
   {id:'tp',      name:'POLAROIDE TIRINHA',  full:'Tirinhas — Polaroide 6×20cm', size:'6×20cm',                    icon:'📸',group:'polaroides', tk:'tp',           min:1 },
 
@@ -3013,6 +3113,50 @@ const PRODUCTS = [
   {id:'quadro15x21',      name:'QUADRO 15X21 - A5',  full:'Quadro 15x21 - A5', size:'15x21cm',                    icon:'🖼️',group:'quadros', tk:'quadro15x21',           min:1},
   {id:'quadro20x30',      name:'QUADRO 20X30 - A4',  full:'Quadro 20X30 - A4', size:'20x30cm',                    icon:'🖼️',group:'quadros', tk:'quadro20x30',           min:1},
 ];
+
+// ═══════════════════════════════════════════════════════
+// 🎄 PROMO NATAL — preços "DE" (antigo) dos produtos
+// ───────────────────────────────────────────────────────
+// ↓ AQUI você coloca o valor ANTIGO ("DE") de cada item.
+//   O valor "POR" é SEMPRE o preço atual da tabela DEFAULT_PRICING
+//   (para o selo nunca divergir do que é cobrado). Se o produto tiver
+//   desconto progressivo, o selo mostra "a partir de" (1ª faixa).
+//   Item com null = sem selo de promoção (continua normal).
+// Exemplo: quadro10x15 era 39,00 e agora é 29,00 (preço da tabela).
+// ═══════════════════════════════════════════════════════
+const PROMO_NATAL = {
+  // ↓ POLAROIDES (preço antigo por unidade, na 1ª faixa)
+  Pequena:     1.50,   // ← ex: 1.10
+  media:       2.00,   // ← ex: 1.50
+  grande:      2.50,   // ← ex: 2.10
+  custom:      2.50,   // ← ex: 1.90
+  tp:          7.00,   // ← ex: 6.00
+  // ↓ OUTROS ITENS
+  photocards:  2.00,   // ← ex: 2.50
+  foto10x15:   4.00,   // ← ex: 4.50
+  chaveiros:   12.00,   // ← ex: 10.00
+  // ↓ QUADROS
+  quadro10x15: 39.00,  // ← ERA 39,00 · AGORA 29,00 (da tabela)
+  quadro15x21: 45.00,   // ← ex: 38.00
+  quadro20x30: 60.00,   // ← ex: 45.00
+};
+
+// Monta o selo "DE / POR" do card (vazio se o item não tem preço antigo)
+function promoHtml(p) {
+  const de = PROMO_NATAL[p.id];
+  const t  = PRICING[p.tk];
+  if (!de || !t || !t.length) return '';
+  const por = t[0].u;
+  if (por >= de) return '';                                   // só mostra se realmente ficou mais barato
+  const off = Math.round((1 - por / de) * 100);
+  const from = t.length > 1 ? '<span class="promo-from">a partir de</span> ' : '';
+  return `<div class="promo-box">
+      <span class="promo-off">-${off}%</span>
+      <span class="promo-flag">🎄 PROMOÇÃO DE NATAL</span>
+      <div class="promo-de">DE: <s>${fmt(de)}</s></div>
+      <div class="promo-por">POR: ${from}<strong>${fmt(por)}</strong></div>
+    </div>`;
+}
 
 const qty = {};
 PRODUCTS.forEach(p => qty[p.id] = 0);
@@ -3037,6 +3181,8 @@ function renderCard(p) {
       <div class="product-icon">${p.icon}</div>
       <p class="product-name">${p.name}</p>
       <p class="product-size">${p.size}</p>
+      <!-- ↓ Selo "DE / POR" da promoção de Natal (valores em PROMO_NATAL) -->
+      ${promoHtml(p)}
       <div class="qty-row">
         <button class="qty-btn" onclick="chg('${p.id}',-1)">−</button>
         <input class="qty-in" type="number" id="q-${p.id}" value="0" min="0" onchange="setQ('${p.id}',parseInt(this.value)||0)">
@@ -4005,6 +4151,24 @@ function exportSimToWpp() {
   const url = `https://wa.me/${WPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
   window.open(url, '_blank');
 }
+
+// ─── ❄ NEVE + PISCA-PISCA de Natal ──────────────────
+// ↓ Para mudar a quantidade de flocos, edite o 28 abaixo (0 = sem neve).
+(function xmasFX(){
+  const snow = document.getElementById('snow');
+  if (snow) for (let i = 0; i < 28; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = i % 3 ? '❄' : '•';
+    f.style.left = (Math.random() * 100) + 'vw';
+    f.style.fontSize = (8 + Math.random() * 14) + 'px';
+    f.style.animationDuration = (8 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    snow.appendChild(f);
+  }
+  const L = document.getElementById('xmasLights');
+  if (L) for (let i = 0; i < 24; i++) L.appendChild(document.createElement('i'));
+})();
 
 // ─── INIT ────────────────────────────────────────────
 renderProducts();
