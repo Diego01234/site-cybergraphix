@@ -2479,6 +2479,14 @@ nav{border-bottom:2px solid #ff2e44;}
 #impressao-module .ptable tr.active-row td{background:#ff2e44;color:#fff;}
 footer::before{background:repeating-linear-gradient(-45deg,#ff2e44 0 14px,#f4f4f4 14px 28px,#00c853 28px 42px,#f4f4f4 42px 56px);}
 
+/* ─── 📋 BOTÕES "COPIAR" (carrinho e simulador) ───
+   ↓ Para mudar a cor dos botões de copiar, edite o gradiente/borda abaixo. */
+.sim-cart-copy{width:100%;font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;color:#ffd54a;background:transparent;border:1px solid #ffd54a;padding:11px 6px;cursor:pointer;transition:all .2s;}
+.sim-cart-copy:hover{background:#ffd54a;color:#0a0a0a;box-shadow:0 0 24px rgba(255,213,74,.5);}
+.sim-cart-actions .sim-cart-copy{margin:0;}
+.sim-copy-btn{background:transparent!important;color:#ffd54a!important;border:1px solid #ffd54a!important;box-shadow:none!important;clip-path:none!important;}
+.sim-copy-btn:hover{background:#ffd54a!important;color:#0a0a0a!important;box-shadow:0 0 24px rgba(255,213,74,.5)!important;}
+
 /* ─── ❄ NEVE (gerada pelo JS "PROMO NATAL"; some se o cliente prefere menos movimento) ─── */
 #snow{position:fixed;inset:0;pointer-events:none;z-index:9996;overflow:hidden;}
 .flake{position:absolute;top:-20px;color:#fff;opacity:.8;text-shadow:0 0 8px rgba(255,255,255,.7);animation:snowFall linear infinite;}
@@ -2783,6 +2791,10 @@ footer::before{background:repeating-linear-gradient(-45deg,#ff2e44 0 14px,#f4f4f
 <button class="sim-add-btn sim-wpp-btn" onclick="exportSimToWpp()">
             📲 ENVIAR SIMULAÇÃO
           </button>
+<!-- ↓ NOVO: copia o MESMO texto da simulação que vai para o WhatsApp (função copiarSimulacao) -->
+<button class="sim-add-btn sim-copy-btn" onclick="copiarSimulacao()">
+            📋 COPIAR SIMULAÇÃO
+          </button>
 </div>
 </div>
 </div><!-- fim #simResults -->
@@ -2896,6 +2908,10 @@ footer::before{background:repeating-linear-gradient(-45deg,#ff2e44 0 14px,#f4f4f
 <button class="sim-cart-send" onclick="sendWpp()">
       📲 ENVIAR PEDIDO PARA O WHATSAPP
     </button>
+<!-- ↓ NOVO: copia o MESMO texto do WhatsApp, sem sair do site (função copiarPedido) -->
+<button class="sim-cart-copy" onclick="copiarPedido()">
+      📋 COPIAR PEDIDO
+    </button>
 <button class="sim-cart-go" onclick="simCartGoToPedido()">
       ▶ VER RESUMO DO PEDIDO
     </button>
@@ -2945,6 +2961,7 @@ const DEFAULT_PRICING = {
   // TABELAS DE PREÇO — Desconto Progressivo
   // ─── Pequena: Polaroide Pequena 5×7cm ─────────────────────
   Pequena: [
+  	{q:10, u:1.50},
     {q:16, u:0.94},
     {q:32, u:0.82},
     {q:48, u:0.73},
@@ -2956,6 +2973,7 @@ const DEFAULT_PRICING = {
 
   // ─── MÉDIA: Polaroide Média 6×8,6cm ─────────────────
   media: [
+   {q:6, u: 2.00},  
    {q:9, u: 1.34},
     {q:18, u: 1.12},
     {q:27, u: 1},
@@ -2964,7 +2982,8 @@ const DEFAULT_PRICING = {
 
   // ─── GRANDE: 7×10cm ───────────────────────
   grande: [
-   {q:8, u: 1.88},
+  {q:4, u: 2.50},		
+  {q:8, u: 1.88},
   {q:16, u: 1.63},
   {q:24, u: 1.34},
   {q:32, u: 1.32},
@@ -2972,6 +2991,7 @@ const DEFAULT_PRICING = {
 
   // ─── PERSONALIZADA: 6,5×9cm ─────────────────────────
   personalizada: [
+  	 {q:4, u: 2.50},
      {q:9, u: 1.67}, 
      {q:18, u: 1.12}, 
      {q:36, u: 1},     
@@ -3009,11 +3029,11 @@ const DEFAULT_PRICING = {
       {q:1,   u:32},
     ],
     quadro20x30: [
-      {q:1,   u:39},
+      {q:1,   u:42},
     ],
 
     photocards: [
-      {q:3,   u:2.0},
+      {q:4,   u:2.0},
       {q:10,   u:1.80},
       {q:20,   u:1.60},
       {q:30,  u:1.30},
@@ -3095,15 +3115,15 @@ const GROUPS = [
 //   tk:   chave que liga este produto à tabela de preços
 // ═══════════════════════════════════════════════════════
 const PRODUCTS = [
-  {id:'Pequena',    name:'POLAROIDE PEQUENA',            full:'Polaroide Pequena',            size:'5×7cm · foto 4,2×5cm',      icon:'📷',group:'polaroides', tk:'Pequena',         min:16},
-  {id:'media',   name:'POLAROIDE MÉDIA',           full:'Polaroide Média',           size:'6×8,6cm · foto 5,1×6,2cm',  icon:'🖼️',group:'polaroides', tk:'media',        min:9 },
-  {id:'grande',  name:'POLAROIDE GRANDE',         full:'Polaroide Grande',         size:'7×10cm · foto 6×7cm',        icon:'✨',group:'polaroides', tk:'grande',       min:8 },
+  {id:'Pequena',    name:'POLAROIDE PEQUENA',            full:'Polaroide Pequena',            size:'5×7cm · foto 4,2×5cm',      icon:'📷',group:'polaroides', tk:'Pequena',         min:10},
+  {id:'media',   name:'POLAROIDE MÉDIA',           full:'Polaroide Média',           size:'6×8,6cm · foto 5,1×6,2cm',  icon:'🖼️',group:'polaroides', tk:'media',        min:6 },
+  {id:'grande',  name:'POLAROIDE GRANDE',         full:'Polaroide Grande',         size:'7×10cm · foto 6×7cm',        icon:'✨',group:'polaroides', tk:'grande',       min:4 },
 
-  {id:'custom',  name:'POLAROIDE PERSONALIZADA',   full:'Polaroide Personalizada',   size:'6,5×9cm · foto 5,6×6,4cm',  icon:'🎨',group:'polaroides', tk:'personalizada',min:9 },
+  {id:'custom',  name:'POLAROIDE PERSONALIZADA',   full:'Polaroide Personalizada',   size:'6,5×9cm · foto 5,6×6,4cm',  icon:'🎨',group:'polaroides', tk:'personalizada',min:4 },
   
   {id:'tp',      name:'POLAROIDE TIRINHA',  full:'Tirinhas — Polaroide 6×20cm', size:'6×20cm',                    icon:'📸',group:'polaroides', tk:'tp',           min:1 },
 
- {id:'photocards',      name:'PHOTOCARDS',  full:'photocards', size:'5,5×8,5cm',                    icon:'📸',group:'outros', tk:'photocards',           min:3 },
+ {id:'photocards',      name:'PHOTOCARDS',  full:'photocards', size:'5,5×8,5cm',                    icon:'📸',group:'outros', tk:'photocards',           min:4 },
 
   {id:'foto10x15',      name:'FOTO 10X15',  full:'Fotos 10x15 cm', size:'10×15cm',                    icon:'🖼️',group:'outros', tk:'foto10x15',           min:1},
 
@@ -3126,14 +3146,14 @@ const PRODUCTS = [
 // ═══════════════════════════════════════════════════════
 const PROMO_NATAL = {
   // ↓ POLAROIDES (preço antigo por unidade, na 1ª faixa)
-  Pequena:     1.50,   // ← ex: 1.10
-  media:       2.00,   // ← ex: 1.50
-  grande:      2.50,   // ← ex: 2.10
-  custom:      2.50,   // ← ex: 1.90
+  Pequena:     null,   // ← ex: 1.10
+  media:       null,   // ← ex: 1.50
+  grande:      null,   // ← ex: 2.10
+  custom:      null,   // ← ex: 1.90
   tp:          7.00,   // ← ex: 6.00
   // ↓ OUTROS ITENS
-  photocards:  2.00,   // ← ex: 2.50
-  foto10x15:   4.00,   // ← ex: 4.50
+  photocards:  null,   // ← ex: 2.50
+  foto10x15:   5.00,   // ← ex: 4.50
   chaveiros:   12.00,   // ← ex: 10.00
   // ↓ QUADROS
   quadro10x15: 39.00,  // ← ERA 39,00 · AGORA 29,00 (da tabela)
@@ -3397,6 +3417,72 @@ function updSummary() {
 
 
 // ─── WHATSAPP ────────────────────────────────────────
+// ═══════════════════════════════════════════════════════
+// TEXTO DO PEDIDO — usado pelo WhatsApp E pelo "Copiar pedido"
+// ───────────────────────────────────────────────────────
+// buildPedidoText() monta o texto UMA vez só. Assim o que vai
+// para o WhatsApp e o que é copiado são sempre idênticos.
+// ↓ Para mudar o texto do pedido, edite SÓ esta função.
+// ═══════════════════════════════════════════════════════
+function buildPedidoText() {
+  const items = cartLines();
+  const impCart = window.impGetCartData ? window.impGetCartData() : null;
+  if (!items.length && !(impCart && impCart.count)) return null;   // carrinho vazio
+
+  let grand = 0;
+  let lines = ['*PEDIDO - Cyber Graphix*', '', '*ITENS:*'];
+  items.forEach(l => {
+    grand += l.total;
+    lines.push(`- ${l.p.full}: ${l.qty} un x ${fmt(l.unit)} = *${fmt(l.total)}*`);
+  });
+  if (impCart && impCart.count) {
+    lines.push('', '*IMPRESSÃO & ENCADERNAÇÃO:*', ...impCart.messageLines);
+    grand += impCart.total;
+  }
+  lines.push('', `*TOTAL FINAL: ${fmt(grand)}*`);
+  lines.push('','_Pedido via Cyber Graphix_');
+  return lines.join('\n');
+}
+
+// ─── copyToClipboard ─────────────────────────────────
+// Copia um texto para a área de transferência.
+// Usa a API moderna e, se o navegador bloquear, um método antigo de reserva.
+function copyToClipboard(text) {
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);   // ← necessário no iPhone
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).then(() => true).catch(() => fallback());
+  }
+  return Promise.resolve(fallback());
+}
+
+// ─── copiarPedido ────────────────────────────────────
+// Botão "COPIAR PEDIDO" do carrinho: copia o MESMO texto do WhatsApp.
+// ↓ Para mudar a mensagem de aviso, edite os showToast abaixo.
+function copiarPedido() {
+  const txt = buildPedidoText();
+  if (!txt) { showToast('⚠ Carrinho vazio! Escolha um item e toque em "Adicionar ao carrinho".'); return; }
+  const faltando = pendingDrafts().length;   // itens escolhidos no card mas fora do carrinho
+  copyToClipboard(txt).then(ok => {
+    if (!ok) { showToast('⚠ Não consegui copiar. Tente novamente.'); return; }
+    showToast(faltando
+      ? '📋 Pedido copiado! (itens fora do carrinho não entraram)'
+      : '📋 Pedido copiado!', true);
+  });
+}
+
+// ─── sendWpp ─────────────────────────────────────────
 function sendWpp() {
   // ↓ Itens escolhidos no card mas fora do carrinho: pergunta antes de enviar
   const pend = pendingDrafts();
@@ -3407,27 +3493,13 @@ function sendWpp() {
     refreshOrderUI();
   }
 
-  const items = cartLines();
-  if (!items.length && !(window.impGetCartData && window.impGetCartData().count)) { showToast('⚠ Carrinho vazio! Escolha um item e toque em "Adicionar ao carrinho".'); return; }
+  const txt = buildPedidoText();
+  if (!txt) { showToast('⚠ Carrinho vazio! Escolha um item e toque em "Adicionar ao carrinho".'); return; }
 
-  let grand = 0;
-  let lines = ['*PEDIDO - Cyber Graphix*', '', '*ITENS:*'];
-  items.forEach(l => {
-    grand += l.total;
-    lines.push(`- ${l.p.full}: ${l.qty} un x ${fmt(l.unit)} = *${fmt(l.total)}*`);
-  });
-  const impCart = window.impGetCartData ? window.impGetCartData() : null;
-  if (impCart && impCart.count) {
-    lines.push('', '*IMPRESSÃO & ENCADERNAÇÃO:*', ...impCart.messageLines);
-    grand += impCart.total;
-  }
-  lines.push('', `*TOTAL FINAL: ${fmt(grand)}*`);
-
-  lines.push('','_Pedido via Cyber Graphix_');
   // increment pedidos counter
   const cnt = (LS.get('cgx_pedidos') || 0) + 1;
   LS.set('cgx_pedidos', cnt);
-  window.open(`https://wa.me/5592994120494?text=${encodeURIComponent(lines.join('\n'))}`,'_blank');
+  window.open(`https://wa.me/5592994120494?text=${encodeURIComponent(txt)}`,'_blank');
   showToast('✓ ABRINDO O WHATSAPP', true);
 }
 
@@ -4123,14 +4195,11 @@ function startDeliveryTimer() {
 // Lê os itens selecionados na tabela do simulador e
 // monta uma mensagem formatada para o WhatsApp do Diego.
 // ↓ Para mudar o número de destino: edite WPP_NUMBER abaixo
-function exportSimToWpp() {
-  const WPP_NUMBER = '5592994120494'; // ← número do Diego (com DDI/DDD)
-
+// ↓ buildSimText() monta o texto da simulação UMA vez só:
+//   o WhatsApp e o "Copiar simulação" usam exatamente o mesmo texto.
+function buildSimText() {
   const checkboxes = document.querySelectorAll('.sim-check:checked');
-  if (!checkboxes.length) {
-    showToast('⚠ Selecione ao menos um produto!');
-    return;
-  }
+  if (!checkboxes.length) return null;
 
   const lines = ['*SIMULAÇÃO DE PEDIDO — CyberGraphix*', ''];
   let total = 0;
@@ -4147,9 +4216,30 @@ function exportSimToWpp() {
   lines.push(`*TOTAL ESTIMADO: ${fmt(total)}*`);
   lines.push('');
   lines.push('_Simulação gerada pelo site CyberGraphix Polaroides_');
+  return lines.join('\n');
+}
 
-  const url = `https://wa.me/${WPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+function exportSimToWpp() {
+  const WPP_NUMBER = '5592994120494'; // ← número do Diego (com DDI/DDD)
+
+  const txt = buildSimText();
+  if (!txt) {
+    showToast('⚠ Selecione ao menos um produto!');
+    return;
+  }
+
+  const url = `https://wa.me/${WPP_NUMBER}?text=${encodeURIComponent(txt)}`;
   window.open(url, '_blank');
+}
+
+// ─── copiarSimulacao ─────────────────────────────────
+// Botão "COPIAR SIMULAÇÃO" do simulador: copia o MESMO texto do WhatsApp.
+function copiarSimulacao() {
+  const txt = buildSimText();
+  if (!txt) { showToast('⚠ Selecione ao menos um produto!'); return; }
+  copyToClipboard(txt).then(ok =>
+    ok ? showToast('📋 Simulação copiada!', true)
+       : showToast('⚠ Não consegui copiar. Tente novamente.'));
 }
 
 // ─── ❄ NEVE + PISCA-PISCA de Natal ──────────────────
