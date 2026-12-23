@@ -98,7 +98,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 9.00], [10, 7.00], [20, 6.00], [50, 5.00]],
     precoAntigo: 12.00,
-    fotos: ['chaveiro_3x4.jpg'],
+    fotos: ['chaveiro_3x4.jpg', 'chaveiro_3x4_1', 'chaveiro_3x4_2', 'chaveiro_3x4_3','chaveiro_3x4_4'],
   },
   {
     id: 'kc_coracao',
@@ -110,7 +110,7 @@ const CATALOGO = [
     descricao: 'Formato de coração com a sua foto.',
     secao: 'C',
     precos: [[1, 12.00]],
-    precoAntigo: null,
+    precoAntigo: 20.00,
     fotos: ['chaveiro_coracao.jpg'],
   },
   {
@@ -123,8 +123,8 @@ const CATALOGO = [
     descricao: 'Sua foto com a música escolhida.',
     secao: 'C',
     precos: [[1, 15.00]],
-    precoAntigo: null,
-    fotos: [],
+    precoAntigo: 25.00,
+    fotos: ['chaveiro_spotify'],
   },
   {
     id: 'kc_spotify2',
@@ -137,7 +137,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 24.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['spotify_dupla'],
   },
   {
     id: 'kc_dupla',
@@ -150,7 +150,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 20.00]],
     precoAntigo: 24.00,
-    fotos: [],
+    fotos: ['chav_dupla (1)','chav_dupla (2)','chav_dupla (3)','chav_dupla (4)','chav_dupla (5)'],
   },
   {
     id: 'kc_casal',
@@ -163,7 +163,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 24.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['chaveiro_combo_casal'],
   },
   {
     id: 'kc_flork',
@@ -176,7 +176,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 18.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['chav_flork'],
   },
   {
     id: 'kc_dono',
@@ -189,7 +189,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 15.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['chaveiro_dona'],
   },
   {
     id: 'kc_photocard',
@@ -202,7 +202,7 @@ const CATALOGO = [
     secao: 'P',
     precos: [[1, 8.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['photocard_chaveiro'],
   },
   {
     id: 'kc_polaG',
@@ -228,7 +228,7 @@ const CATALOGO = [
     secao: 'P',
     precos: [[1, 8.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['chaveiros_polos_p'],
   },
   {
     id: 'quadro10x15',
