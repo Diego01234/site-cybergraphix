@@ -176,7 +176,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 18.00]],
     precoAntigo: null,
-    fotos: ['chav_flork.jpg'],
+    fotos: ['chav_flork.png'],
   },
   {
     id: 'kc_dono',
