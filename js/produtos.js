@@ -19,7 +19,7 @@ const CATALOGO = [
     grupo: 'polaroides',
     precos: [[10, 1.50], [16, 0.94], [32, 0.82], [48, 0.73], [64, 0.71], [80, 0.69], [96, 0.68]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['polos_p.jpg'],
   },
   {
     id: 'media',
@@ -30,7 +30,7 @@ const CATALOGO = [
     grupo: 'polaroides',
     precos: [[6, 2.00], [9, 1.34], [18, 1.12], [27, 1.00], [36, 0.89]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['polos_m.jpg'],
   },
   {
     id: 'grande',
@@ -41,7 +41,7 @@ const CATALOGO = [
     grupo: 'polaroides',
     precos: [[4, 2.50], [8, 1.88], [16, 1.63], [24, 1.34], [32, 1.32]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['polos_g.jpg'],
   },
   {
     id: 'custom',
@@ -52,7 +52,7 @@ const CATALOGO = [
     grupo: 'polaroides',
     precos: [[4, 2.50], [9, 1.67], [18, 1.12], [36, 1.00]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['polos_custom.jpg'],
   },
   {
     id: 'tp',
@@ -63,7 +63,7 @@ const CATALOGO = [
     grupo: 'polaroides',
     precos: [[1, 5.00]],
     precoAntigo: 7.00,
-    fotos: [],
+    fotos: ['tirinhas (1).jpg','tirinhas (2).jpg'],
   },
   {
     id: 'photocards',
@@ -85,7 +85,7 @@ const CATALOGO = [
     grupo: 'outros',
     precos: [[1, 4.00], [6, 3.50], [9, 3.12], [12, 3.00], [15, 2.80], [18, 2.78], [21, 2.60], [24, 2.59], [27, 2.52]],
     precoAntigo: 5.00,
-    fotos: [],
+    fotos: ['photocards.jpg'],
   },
   {
     id: 'chaveiros',
@@ -98,7 +98,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 9.00], [10, 7.00], [20, 6.00], [50, 5.00]],
     precoAntigo: 12.00,
-    fotos: ['chaveiro_3x4.jpg', 'chaveiro_3x4_1', 'chaveiro_3x4_2', 'chaveiro_3x4_3','chaveiro_3x4_4'],
+    fotos: ['chaveiro_3x4.jpg', 'chaveiro_3x4_1.jpg', 'chaveiro_3x4_2.jpg', 'chaveiro_3x4_3.jpg','chaveiro_3x4_4.jpg'],
   },
   {
     id: 'kc_coracao',
@@ -124,7 +124,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 15.00]],
     precoAntigo: 25.00,
-    fotos: ['chaveiro_spotify'],
+    fotos: ['chaveiro_spotify.jpg'],
   },
   {
     id: 'kc_spotify2',
@@ -137,7 +137,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 24.00]],
     precoAntigo: null,
-    fotos: ['spotify_dupla'],
+    fotos: ['spotify_dupla.jpg'],
   },
   {
     id: 'kc_dupla',
@@ -150,7 +150,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 20.00]],
     precoAntigo: 24.00,
-    fotos: ['chav_dupla (1)','chav_dupla (2)','chav_dupla (3)','chav_dupla (4)','chav_dupla (5)'],
+    fotos: ['chav_dupla (1).jpg','chav_dupla (2).jpg','chav_dupla (3).jpg','chav_dupla (4).jpg','chav_dupla (5).jpg'],
   },
   {
     id: 'kc_casal',
@@ -163,7 +163,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 24.00]],
     precoAntigo: null,
-    fotos: ['chaveiro_combo_casal'],
+    fotos: ['chaveiro_combo_casal.jpg'],
   },
   {
     id: 'kc_flork',
@@ -176,7 +176,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 18.00]],
     precoAntigo: null,
-    fotos: ['chav_flork'],
+    fotos: ['chav_flork.jpg'],
   },
   {
     id: 'kc_dono',
@@ -189,7 +189,7 @@ const CATALOGO = [
     secao: 'C',
     precos: [[1, 15.00]],
     precoAntigo: null,
-    fotos: ['chaveiro_dona'],
+    fotos: ['chaveiro_dona.jpg'],
   },
   {
     id: 'kc_photocard',
@@ -202,7 +202,7 @@ const CATALOGO = [
     secao: 'P',
     precos: [[1, 8.00]],
     precoAntigo: null,
-    fotos: ['photocard_chaveiro'],
+    fotos: ['photocard_chaveiro.jpg'],
   },
   {
     id: 'kc_polaG',
@@ -239,7 +239,7 @@ const CATALOGO = [
     grupo: 'quadros',
     precos: [[1, 29.00]],
     precoAntigo: 39.00,
-    fotos: [],
+    fotos: ['quadro_10x15.jpg'],
   },
   {
     id: 'quadro15x21',
@@ -250,7 +250,7 @@ const CATALOGO = [
     grupo: 'quadros',
     precos: [[1, 32.00]],
     precoAntigo: 45.00,
-    fotos: [],
+    fotos: ['quadro_15x21.jpg', 'quadro_15x21_1.jpg'],
   },
   {
     id: 'quadro20x30',
@@ -261,7 +261,7 @@ const CATALOGO = [
     grupo: 'quadros',
     precos: [[1, 42.00]],
     precoAntigo: 60.00,
-    fotos: [],
+    fotos: ['quadro_A4 (1).jpg', 'quadro_A4 (2).jpg','quadro_A4 (3).jpg','quadro_A4 (4).jpg','quadro_A4 (5).jpg','quadro_A4 (6).jpg'],
   },
 ];
 
