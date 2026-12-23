@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>🎄 Promoção de Natal | Cyber Graphix</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Share+Tech+Mono&amp;family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="css/estilo.css"/>
+<link rel="stylesheet" href="css/galeria.css"/>
+<meta content="Cyber Graphix: presentes impressos, fotos, chaveiros, quadros, impressão colorida e preto e branco, encadernação e pedidos online." name="description"/>
+
+
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="xmas-lights" id="xmasLights" aria-hidden="true"></div>
+<!-- NAV -->
+<nav>
+<!-- ════════════════════════════════════════════════════
+       NAV — estrutura de 3 colunas:
+         .nav-left   → links para OUTRAS páginas (ex: Impressões Apostilas)
+         .nav-brand  → logo CyberGraphix (centro)
+         .nav-links  → links INTERNOS + auth + admin (direita)
+
+       Para adicionar links à ESQUERDA (outras páginas):
+         edite a div.nav-left abaixo.
+       Para adicionar links à DIREITA (seções desta página):
+         edite a div.nav-links abaixo.
+       ════════════════════════════════════════════════════ -->
+<!-- ↓ Colunas laterais VAZIAS (mantêm a logo centralizada no grid de 3 colunas) -->
+<div class="nav-left"></div>
+<!-- CENTRO: logo da marca -->
+<div class="nav-brand">CYBER <span style="color:var(--mag)">GRAPHIX</span></div>
+<div class="nav-links"></div>
+</nav>
+<div class="cg-tabs-wrap">
+  <div aria-label="Navegação principal" class="cg-tabs" role="tablist">
+    <button aria-selected="true" class="cg-tab active" data-view="inicio" id="tab-inicio" role="tab" type="button">⌂  Início</button>
+    
+    <button aria-selected="false" class="cg-tab" data-view="simulador" id="tab-simulador" role="tab" type="button">◈  Simulador de Preços</button>
+
+    <button aria-selected="false" class="cg-tab" data-view="produtos" id="tab-produtos" role="tab" type="button">▧  Quadros e Presentes</button>
+    <button aria-selected="false" class="cg-tab" data-view="chaveiros" id="tab-chaveiros" role="tab" type="button">🔑  Chaveiros</button>
+    <button aria-selected="false" class="cg-tab" data-view="impressao" id="tab-impressao" role="tab" type="button">▤  Impressão e Encadernação</button>
+    
+    <button aria-selected="false" class="cg-tab" data-view="pedido" id="tab-pedido" role="tab" type="button">🛒  Meu Pedido</button>
+    <button aria-selected="false" class="cg-tab" data-view="contato" id="tab-contato" role="tab" type="button">✉  Contato</button>
+  </div></div><div aria-labelledby="tab-inicio" class="cg-view active" id="cg-view-inicio" role="tabpanel"><section class="hero">
+<div class="hero-glow"></div><div class="hero-glow2"></div>
+<div class="floating-cards">
+<div class="f-card"><div class="inner">🎁</div></div>
+<div class="f-card"><div class="inner">🎄</div></div>
+<div class="f-card"><div class="inner">⭐</div></div>
+</div>
+<!-- ↓ FAIXA DA CAMPANHA — edite o texto aqui -->
+<div class="xmas-banner">🎄 PROMOÇÃO DE NATAL 🎄</div>
+<p class="brand-tag">[ sistema de pedidos v3.0 · edição natal ]</p>
+<div class="logo">Cyber Graphix</div>
+<div class="logo-sub">presentes de natal</div>
+<div class="hero-badges">
+<!-- ↓ Aviso da promoção (edite a data de validade aqui) -->
+<div class="hero-badge hero-badge--warn"><span>🎁 PROMOÇÃO DE NATAL: VEJA OS PREÇOS "DE → POR" NOS ITENS</span></div>
+<div class="hero-badge"><span>⚡ QUANTO MAIS VOCÊ PEDE, MAIS BARATO FICA ⚡</span></div>
+<div class="hero-badge hero-badge--mag"><span>📸 IMPRESSÕES FOTOGRÁFICAS, QUADROS E CHAVEIROS</span></div>
+<div class="hero-badge hero-badge--warn"><span>🔒 CONFECÇÃO SOMENTE APÓS PAGAMENTO 100% VIA PIX</span></div>
+</div>
+<p class="hero-desc">Impressões de alta qualidade. Monte seu pedido, veja o preço cair em tempo real e envie direto pelo WhatsApp.</p>
+<!-- ═══════════════════════════════════════════════════
+         CONTADOR DE ENTREGA
+         Atualizado a cada segundo pelo JS startDeliveryTimer().
+         Regras:
+           • Pedido até 16h → entrega hoje (se dia útil)
+           • Após 16h ou fds → entrega próximo dia útil
+           • Cor: verde (>2h), amarelo (≤2h), vermelho (zerado)
+         Para mudar o horário de corte: edite CUTOFF_HOUR no JS.
+         Para mudar a cor de alerta: edite --timer-color no CSS.
+    ════════════════════════════════════════════════════ -->
+<div class="delivery-timer-box" id="deliveryTimerBox">
+<div class="dtimer-icon" id="dtimerIcon">⏱</div>
+<div class="dtimer-content">
+<div class="dtimer-label" id="dtimerLabel">Calculando...</div>
+<div class="dtimer-value" id="dtimerValue"></div>
+<div class="dtimer-sub" id="dtimerSub"></div>
+</div>
+</div>
+<button class="btn-primary" onclick="activateCyberView('produtos')">▶ MONTAR MEU PEDIDO</button>
+<p class="scroll-hint">↓ role para montar seu pedido ↓</p>
+</section></div><div aria-labelledby="tab-produtos" class="cg-view" id="cg-view-produtos" role="tabpanel"><section id="calculator">
+<div class="container">
+<p class="sec-eye">// módulo Personalizados</p>
+<h2 class="sec-title">Calculadora de Pedido</h2>
+<div class="divider"><span>◈ preço cai automaticamente com a quantidade ◈</span></div>
+<!-- ↓ Os blocos (Polaroides / Quadros / Outros) são gerados pelo JS renderProducts() a partir de GROUPS -->
+<div id="productGrid"></div>
+</div>
+</section></div><div aria-labelledby="tab-chaveiros" class="cg-view" id="cg-view-chaveiros" role="tabpanel"><section>
+<div class="container">
+<h2 class="sec-title">Chaveiros Personalizados</h2>
+<div class="divider"><span>◈ escolha o modelo e a embalagem ◈</span></div>
+<!-- ↓ EMBALAGEM: os valores estão em EMBALAGENS, no JS -->
+<div class="kc-extra">
+<h3>Quer embalagem para aniversário ou evento?</h3>
+<p>Escolha uma opção. O valor é por chaveiro (a dupla e os combos contam como 1) e vale para todos os chaveiros do pedido.</p>
+<div id="kcOpcoes"></div>
+</div>
+<div id="chaveirosGrid"></div>
+<button class="kc-ask" style="background:#25d366" onclick="duvidaChaveiro()">📲 Tirar dúvidas no WhatsApp</button>
+</div>
+</section></div><div aria-labelledby="tab-impressao" class="cg-view" id="cg-view-impressao" role="tabpanel"><div id="impressao-module"><section id="imp-calculadora">
+<div class="container">
+<p class="sec-eye">// módulo Impressão de Apostilas</p>
+<h2 class="sec-title">Monte seu Pedido</h2>
+<div class="divider"><span>◈ informe as páginas do seu PDF · escolha o tipo · preço em tempo real ◈</span></div>
+<div class="mod-box">
+<div class="mod-head">🖨️ IMPRESSÃO</div>
+<!-- 1. Quantidade de páginas -->
+<div class="field" style="max-width:320px;margin-left:auto;margin-right:auto;">
+<label>quantidade de páginas do PDF</label>
+<div class="qty-row">
+<button class="qty-btn" onclick="imp_chQty(-1)">−</button>
+<input class="qty-in" id="imp-impQty" inputmode="numeric" min="1" oninput="imp_calcImp()" type="number" value="1"/>
+<button class="qty-btn" onclick="imp_chQty(1)">+</button>
+</div>
+</div>
+<!-- 2. Cliente comum / universitário -->
+<div class="client-mode-bar">
+<button class="cmode-btn active comum" id="imp-btnComum" onclick="imp_setModo('comum')">👤 CLIENTE COMUM</button>
+<button class="cmode-btn univ" id="imp-btnUniv" onclick="imp_setModo('univ')">🎓 UNIVERSITÁRIO</button>
+</div>
+<div class="univ-banner" id="imp-univBanner">
+<div class="univ-banner-title">🎓 PREÇOS PARA UNIVERSITÁRIOS</div>
+<div class="univ-banner-text">
+          Válido para <strong>cursos profissionalizantes, cursos técnicos e faculdade</strong>, a partir de <strong>20 páginas</strong>.<br/>
+          ⚠️ Caso não seja possível comprovar vínculo universitário, será cobrado o valor de <strong>cliente comum</strong>.
+          <div class="univ-below" id="imp-univBelow">⚠ Abaixo de 20 páginas vale o preço de cliente comum.</div>
+</div>
+</div>
+<!-- 3. Somente impressão / impressão + encadernação -->
+<div class="enc-mode-bar">
+<button class="enc-mode-btn active" id="imp-encModeOff" onclick="imp_setEncMode(false)">🖨️ SOMENTE IMPRESSÃO</button>
+<button class="enc-mode-btn" id="imp-encModeOn" onclick="imp_setEncMode(true)">📎 IMPRESSÃO + ENCADERNAÇÃO</button>
+</div>
+<!-- 4. Cards dos tipos de impressão (gerados pelo JS renderCards) -->
+<div class="price-cards-label">Selecione o tipo de impressão:</div>
+<div class="price-cards" id="imp-priceCards"></div>
+<div class="tier-line" id="imp-impTierLine">faixa aplicada: <span id="imp-impTierChip"></span></div>
+<!-- ↓ TEXTO DO BOTÃO alterado para "EXPORTAR TODA A SIMULAÇÃO" -->
+<button class="btn-export" onclick="imp_exportSimulacao()">
+<svg style="width:15px;height:15px;fill:currentColor;flex-shrink:0" viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+        EXPORTAR TODA A SIMULAÇÃO
+      </button>
+<div class="pdf-note">
+        📄 <strong>Como funciona:</strong> escolha o tipo, toque em "Enviar esse item" ou junte tudo no carrinho. No WhatsApp, envie também o seu <strong>arquivo PDF</strong> para conferirmos o número de páginas.
+      </div>
+</div>
+</div>
+</section><section id="imp-precos">
+<div class="container">
+<p class="sec-eye">// módulo tabelas de preços</p>
+<h2 class="sec-title">Tabelas de Preços</h2>
+<div class="divider"><span>◈ quanto mais você imprime, mais barato fica ◈</span></div>
+<button aria-expanded="false" class="btn-toggle-tables" id="imp-btnTables" onclick="imp_toggleTables()">▼ MOSTRAR TABELAS DE PREÇOS</button>
+<div id="imp-tablesBody">
+<div class="tables-wrap">
+<div class="ptable-card">
+<div class="ptable-icon">🖨️</div>
+<div class="ptable-name">Impressão — valor por página</div>
+<div class="tscroll">
+<table class="ptable">
+<thead><tr><th>Qtd de páginas</th><th>Frente</th><th>F e V</th><th>F P&amp;B</th><th>F e V P&amp;B</th></tr></thead>
+<tbody id="imp-tbodyImp"></tbody>
+</table>
+</div>
+</div>
+<div class="ptable-card mag">
+<div class="ptable-icon">📎</div>
+<div class="ptable-name">Encadernação — valor por trabalho</div>
+<div class="tscroll">
+<table class="ptable mag">
+<thead><tr><th>Qtd de folhas físicas</th><th>Preço</th></tr></thead>
+<tbody id="imp-tbodyEnc"></tbody>
+</table>
+</div>
+<div class="info-box">
+<strong>Inclui:</strong> perfuração + espiral + capa + fundo (apostila completa).<br/>
+<strong>Frente e Verso:</strong> 100 páginas = 50 folhas físicas.
+        </div>
+</div>
+<div class="ptable-card purp">
+<div class="ptable-icon">🎓</div>
+<div class="ptable-name">Impressão — Universitário</div>
+<div class="tscroll">
+<table class="ptable purp">
+<thead><tr><th>Qtd de páginas</th><th>Frente</th><th>F e V</th><th>F P&amp;B</th><th>F e V P&amp;B</th></tr></thead>
+<tbody id="imp-tbodyImpUniv"></tbody>
+</table>
+</div>
+<div class="info-box purp">
+<strong>Válido a partir de 20 páginas.</strong><br/>
+<span>Cursos profissionalizantes, técnicos e faculdade. Sujeito à comprovação de vínculo.</span>
+</div>
+</div>
+</div>
+</div><!-- /tablesBody -->
+</div>
+</section><div class="sim-cart-panel" id="imp-simCartPanel" style="display:none">
+<div class="sim-cart-header">
+<span class="sim-cart-title" id="imp-simCartTitle">🛒 Carrinho</span>
+<button class="sim-cart-close" onclick="toggleCart()">✕</button>
+</div>
+<div class="sim-cart-items" id="imp-simCartItems"></div>
+<div class="sim-cart-total" id="imp-simCartTotal"></div>
+<div class="sim-cart-actions">
+<button class="sim-cart-send" onclick="sendWpp()">📲 ENVIAR PEDIDO PARA O WHATSAPP</button>
+<button class="sim-cart-clear" onclick="clearCart()">🗑 LIMPAR CARRINHO</button>
+</div>
+</div><button class="sim-cart-fab" id="imp-simCartFab" onclick="toggleCart()" style="display:none">🛒 <span id="imp-simCartCount">0</span><span class="fab-total" id="imp-simCartFabTotal"></span></button><button class="scroll-top" id="imp-scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button><div class="toast" id="imp-toast"></div></div></div><div aria-labelledby="tab-simulador" class="cg-view" id="cg-view-simulador" role="tabpanel"><section id="simulator" style="background:var(--bg)">
+<div class="container">
+<p class="sec-eye">// módulo 01</p>
+<h2 class="sec-title">Simulador de Preços</h2>
+<div class="divider"><span>◈ descubra quanto custa antes de montar seu pedido ◈</span></div>
+<!-- ─── PAINEL DE ENTRADA ─────────────────────────── -->
+<div class="sim-input-panel">
+<!-- Bloco A: por quantidade -->
+<!-- Para mudar o placeholder, edite o atributo placeholder abaixo -->
+<div class="sim-block">
+<label class="sim-label">
+<span class="sim-label-icon">🔢</span>
+          Quero essa quantidade de itens:
+        </label>
+<div class="sim-input-row">
+<input class="sim-input" id="simQty" min="1" oninput="simInputChanged('qty')" placeholder="ex: 20" type="number"/>
+<span class="sim-unit">Unidades</span>
+</div>
+</div>
+<!-- Separador visual entre os dois modos -->
+<div class="sim-or"><span>ou</span></div>
+<!-- Bloco B: por valor em reais -->
+<!-- Para mudar o placeholder, edite o atributo placeholder abaixo -->
+<div class="sim-block">
+<label class="sim-label">
+<span class="sim-label-icon">💰</span>
+          Tenho esse valor para gastar:
+        </label>
+<div class="sim-input-row">
+<span class="sim-unit sim-unit--prefix">R$</span>
+<input class="sim-input" id="simBudget" min="1" oninput="simInputChanged('budget')" placeholder="ex: 18,00" step="0.01" type="number"/>
+</div>
+</div>
+</div><!-- fim .sim-input-panel -->
+<!-- ─── TABELA DE RESULTADOS ──────────────────────── -->
+<!-- Gerada dinamicamente pelo JS renderSimTable() -->
+<!-- A tabela some quando os campos estão vazios -->
+<div id="simResults" style="display:none;margin-top:28px">
+<!-- Cabeçalho da tabela
+           ↓ No modo 2 colunas (telas ≥ 1000px) aparecem os DOIS cabeçalhos lado a lado;
+             o 2º (.sim-table-head--2) fica escondido nas telas menores. -->
+<div class="sim-heads">
+<div class="sim-table-head">
+<span class="sim-col sim-col--check"></span> <!-- checkbox -->
+<span class="sim-col sim-col--prod">Produto</span>
+<span class="sim-col sim-col--qty">Qtd</span>
+<span class="sim-col sim-col--unit">Preço/un</span>
+<span class="sim-col sim-col--total">Total</span>
+<span class="sim-col sim-col--info">Info</span>
+</div>
+<div aria-hidden="true" class="sim-table-head sim-table-head--2">
+<span class="sim-col sim-col--check"></span> <!-- checkbox -->
+<span class="sim-col sim-col--prod">Produto</span>
+<span class="sim-col sim-col--qty">Qtd</span>
+<span class="sim-col sim-col--unit">Preço/un</span>
+<span class="sim-col sim-col--total">Total</span>
+<span class="sim-col sim-col--info">Info</span>
+</div>
+</div>
+<!-- Linhas geradas pelo JS — uma por produto -->
+<div id="simRows"></div>
+<!-- Rodapé: resumo dos marcados + ver carrinho + enviar simulação -->
+<div class="sim-footer" id="simFooter" style="display:none">
+<div class="sim-selected-info" id="simSelectedInfo"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<!-- Abre o carrinho flutuante (os itens entram ao marcar o checkbox) -->
+<button class="sim-add-btn" onclick="showCart()">
+            🛒 VER CARRINHO
+          </button>
+<!-- Botão exportar simulação para WhatsApp do Diego -->
+<button class="sim-add-btn sim-wpp-btn" onclick="exportSimToWpp()">
+            📲 ENVIAR SIMULAÇÃO
+          </button>
+<!-- ↓ NOVO: copia o MESMO texto da simulação que vai para o WhatsApp (função copiarSimulacao) -->
+<button class="sim-add-btn sim-copy-btn" onclick="copiarSimulacao()">
+            📋 COPIAR SIMULAÇÃO
+          </button>
+</div>
+</div>
+</div><!-- fim #simResults -->
+</div>
+</section></div><div aria-labelledby="tab-pedido" class="cg-view" id="cg-view-pedido" role="tabpanel"><section id="resumo">
+<div class="container">
+<p class="sec-eye">// módulo carrinho</p>
+<h2 class="sec-title">RESUMO DO SEU PEDIDO</h2>
+<div class="divider"><span>◈ seu pedido a ser trasmitir para o Whatsapp do Diego ◈</span></div>
+<p class="sum-title">▶ RESUMO DO SEU PEDIDO</p>
+<div id="sumItems"><p class="empty-msg">&gt; carrinho vazio — escolha os itens e toque em "Adicionar ao carrinho"</p></div>
+<!-- ↓ Aviso amarelo: itens escolhidos no card que ainda não foram para o carrinho (JS updSummary) -->
+<div class="sum-pending" id="sumPending"></div>
+<div class="sum-total" id="sumTotal" style="display:none">
+<span class="tot-lbl">// TOTAL FINAL</span>
+<span class="tot-val" id="totVal">R$ 0,00</span>
+</div>
+<!-- ↓ Botão LIMPAR PEDIDO — zera carrinho, cards, resumo e simulador (função limparTudo) -->
+<div class="sum-actions" id="sumActions">
+<button class="sum-clear-btn" onclick="limparTudo()">🗑 LIMPAR PEDIDO</button>
+</div>
+</div>
+</section><div class="wpp-section">
+<p class="wpp-note">&gt; pedido transmitido diretamente para o WhatsApp do Diego_</p>
+<button class="btn-wpp" onclick="sendWpp()">
+<svg viewbox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+    TRANSMITIR PEDIDO PARA DIEGO
+  </button>
+</div></div><div aria-labelledby="tab-contato" class="cg-view" id="cg-view-contato" role="tabpanel"><section id="social" style="background:var(--bg2);padding:56px 20px;">
+<div class="container">
+<p class="sec-eye">// Módulo Redes Sociais</p>
+<h2 class="sec-title">Redes Sociais</h2>
+<div class="divider"><span>◈ siga, fale e se conecte ◈</span></div>
+<div class="social-grid">
+<!-- Instagram empresa -->
+<a class="social-card social-card--insta" href="https://instagram.com/cybergraphixbvr" target="_blank">
+<div class="social-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle>
+</svg>
+</div>
+<div class="social-info">
+<div class="social-label">EMPRESA</div>
+<div class="social-handle">@cybergraphixbvr</div>
+<div class="social-cta">Siga a Cyber Graphix no Instagram</div>
+</div>
+<div class="social-arrow">→</div>
+</a>
+<!-- Instagram pessoal -->
+<a class="social-card social-card--insta" href="https://instagram.com/diegosouza.iso" target="_blank">
+<div class="social-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" fill="currentColor" r="1" stroke="none"></circle>
+</svg>
+</div>
+<div class="social-info">
+<div class="social-label">DIEGO — PESSOAL</div>
+<div class="social-handle">@diegosouza.iso</div>
+<div class="social-cta">Siga o Diego no Instagram</div>
+</div>
+<div class="social-arrow">→</div>
+</a>
+<!-- WhatsApp -->
+<a class="social-card social-card--wpp" href="https://wa.me/5592994120494" target="_blank">
+<div class="social-icon">
+<svg fill="currentColor" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+</svg>
+</div>
+<div class="social-info">
+<div class="social-label">WHATSAPP</div>
+<div class="social-handle">(92) 9 9412-0494</div>
+<div class="social-cta">Fale diretamente com o Diego</div>
+</div>
+<div class="social-arrow">→</div>
+</a>
+</div>
+</div>
+</section></div>
+<!-- ═══════════ HERO ═══════════ -->
+<!-- ═══════════ CALCULADORA ═══════════ -->
+<!-- ═══════════ MÓDULO 01 — SIMULADOR DE PREÇOS ═══════════
+     Novo módulo adicionado antes da calculadora.
+     Permite ao cliente simular de duas formas:
+       A) POR QUANTIDADE: digita quantas fotos quer e vê
+          o preço de cada produto nessa quantidade.
+       B) POR VALOR: digita quanto quer gastar e vê
+          quantas fotos de cada produto consegue.
+     Itens selecionados via checkbox vão para o carrinho.
+     ════════════════════════════════════════════════════ -->
+<!-- ═══════════ CARRINHO FLUTUANTE ═══════════
+     Painel que guarda o PEDIDO. Itens entram por:
+       • checkbox do módulo 01 (simulador)
+       • botão "Adicionar ao carrinho" dos cards (módulo 02)
+     O JS (renderCart) monta a lista e o total.
+     Botões: enviar pedido para o WhatsApp · ver resumo.
+     Para mudar a posição: edite .sim-cart-panel no CSS.
+     ════════════════════════════════════════════════════ -->
+<div class="sim-cart-panel" id="simCartPanel" style="display:none">
+<div class="sim-cart-header">
+<span class="sim-cart-title" id="simCartTitle">🛒 Carrinho</span>
+<!-- Botão para fechar/minimizar o carrinho -->
+<button class="sim-cart-close" onclick="toggleCart()">✕</button>
+</div>
+<div class="sim-cart-items" id="simCartItems">
+<!-- Itens gerados pelo JS renderCart() -->
+</div>
+<div class="sim-cart-total" id="simCartTotal"></div>
+<div class="sim-cart-actions">
+<!-- Envia o pedido inteiro (todos os itens do carrinho) -->
+<button class="sim-cart-send" onclick="sendWpp()">
+      📲 ENVIAR PEDIDO PARA O WHATSAPP
+    </button>
+<!-- ↓ NOVO: copia o MESMO texto do WhatsApp, sem sair do site (função copiarPedido) -->
+<button class="sim-cart-copy" onclick="copiarPedido()">
+      📋 COPIAR PEDIDO
+    </button>
+<button class="sim-cart-go" onclick="simCartGoToPedido()">
+      ▶ VER RESUMO DO PEDIDO
+    </button>
+</div>
+</div>
+<!-- Botão flutuante para reabrir o carrinho quando minimizado -->
+<button class="sim-cart-fab" id="simCartFab" onclick="toggleCart()" style="display:none">
+  🛒 <span id="simCartCount">0</span><span class="fab-total" id="simCartFabTotal"></span>
+</button>
+<!-- ═══════════ WPP ═══════════ -->
+<!-- ═══════════ REDES SOCIAIS ═══════════ -->
+<footer>
+<span class="b">CYBER GRAPHIX</span>  ◈  polaroides ◈  chaveiros ◈  quadros ◈  impressões  ◈  feito com <span class="h">♥</span> em Boa Vista do Ramos/Am
+</footer>
+<!-- ─── SCROLL TOP ─── -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast"></div>
+<script src="js/produtos.js"></script>
+<script src="js/galeria.js"></script>
+<script src="js/loja.js"></script>
+<!-- ═══════════════════════════════════════════════════════
+     POPUP DE AVISO — abre automaticamente ao carregar
+     Para desativar: comente o openPopupOnLoad() no script
+     ═══════════════════════════════════════════════════════ -->
+<div class="popup-overlay" id="infoPopup" style="display:none">
+<div class="popup-box">
+<button class="popup-close" onclick="closeInfoPopup()">✕</button>
+<p class="popup-title">⚡ Informações Importantes</p>
+<div class="popup-items">
+<div class="popup-item">
+<span class="popup-item-icon">🕓</span>
+<span class="popup-item-text">Nossas entregas são das 18h</span>
+</div>
+<div class="popup-item">
+<span class="popup-item-icon">📅</span>
+<span class="popup-item-text">Trabalhamos de segunda a sexta somente</span>
+</div>
+<div class="popup-item">
+<span class="popup-item-icon">🔒</span>
+<span class="popup-item-text">Produção dos itens somente após pagamento via PIX no WhatsApp</span>
+</div>
+</div>
+<button class="popup-btn" onclick="closeInfoPopup()">▶ ENTENDIDO</button>
+</div>
+</div>
+<script src="js/impressao.js"></script><script src="js/abas.js"></script></body>
+</html>
