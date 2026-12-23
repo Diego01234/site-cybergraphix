@@ -74,7 +74,7 @@ const CATALOGO = [
     grupo: 'outros',
     precos: [[4, 2.00], [10, 1.80], [20, 1.60], [30, 1.30], [50, 1.00], [100, 0.90]],
     precoAntigo: null,
-    fotos: [],
+    fotos: ['photocards.jpg'],
   },
   {
     id: 'foto10x15',
@@ -85,7 +85,7 @@ const CATALOGO = [
     grupo: 'outros',
     precos: [[1, 4.00], [6, 3.50], [9, 3.12], [12, 3.00], [15, 2.80], [18, 2.78], [21, 2.60], [24, 2.59], [27, 2.52]],
     precoAntigo: 5.00,
-    fotos: ['photocards.jpg'],
+    fotos: [],
   },
   {
     id: 'chaveiros',
@@ -228,7 +228,7 @@ const CATALOGO = [
     secao: 'P',
     precos: [[1, 8.00]],
     precoAntigo: null,
-    fotos: ['chaveiros_polos_p'],
+    fotos: ['chaveiros_polos_p.jpg'],
   },
   {
     id: 'quadro10x15',
