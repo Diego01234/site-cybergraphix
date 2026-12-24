@@ -10,6 +10,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="stylesheet" href="css/estilo.css"/>
 <link rel="stylesheet" href="css/galeria.css"/>
+<link rel="stylesheet" href="css/cards.css"/>
 <meta content="Cyber Graphix: presentes impressos, fotos, chaveiros, quadros, impressão colorida e preto e branco, encadernação e pedidos online." name="description"/>
 
 
@@ -42,8 +43,10 @@
     
     <button aria-selected="false" class="cg-tab" data-view="simulador" id="tab-simulador" role="tab" type="button">◈  Simulador de Preços</button>
 
-    <button aria-selected="false" class="cg-tab" data-view="produtos" id="tab-produtos" role="tab" type="button">▧  Quadros e Presentes</button>
-    <button aria-selected="false" class="cg-tab" data-view="chaveiros" id="tab-chaveiros" role="tab" type="button">🔑  Chaveiros</button>
+
+
+
+    <span id="abas-produtos" style="display:contents"></span>
     <button aria-selected="false" class="cg-tab" data-view="impressao" id="tab-impressao" role="tab" type="button">▤  Impressão e Encadernação</button>
     
     <button aria-selected="false" class="cg-tab" data-view="pedido" id="tab-pedido" role="tab" type="button">🛒  Meu Pedido</button>
@@ -86,30 +89,9 @@
 <div class="dtimer-sub" id="dtimerSub"></div>
 </div>
 </div>
-<button class="btn-primary" onclick="activateCyberView('produtos')">▶ MONTAR MEU PEDIDO</button>
+<button class="btn-primary" onclick="activateCyberView('chaveiros')">▶ MONTAR MEU PEDIDO</button>
 <p class="scroll-hint">↓ role para montar seu pedido ↓</p>
-</section></div><div aria-labelledby="tab-produtos" class="cg-view" id="cg-view-produtos" role="tabpanel"><section id="calculator">
-<div class="container">
-<p class="sec-eye">// módulo Personalizados</p>
-<h2 class="sec-title">Calculadora de Pedido</h2>
-<div class="divider"><span>◈ preço cai automaticamente com a quantidade ◈</span></div>
-<!-- ↓ Os blocos (Polaroides / Quadros / Outros) são gerados pelo JS renderProducts() a partir de GROUPS -->
-<div id="productGrid"></div>
-</div>
-</section></div><div aria-labelledby="tab-chaveiros" class="cg-view" id="cg-view-chaveiros" role="tabpanel"><section>
-<div class="container">
-<h2 class="sec-title">Chaveiros Personalizados</h2>
-<div class="divider"><span>◈ escolha o modelo e a embalagem ◈</span></div>
-<!-- ↓ EMBALAGEM: os valores estão em EMBALAGENS, no JS -->
-<div class="kc-extra">
-<h3>Quer embalagem para aniversário ou evento?</h3>
-<p>Escolha uma opção. O valor é por chaveiro (a dupla e os combos contam como 1) e vale para todos os chaveiros do pedido.</p>
-<div id="kcOpcoes"></div>
-</div>
-<div id="chaveirosGrid"></div>
-<button class="kc-ask" style="background:#25d366" onclick="duvidaChaveiro()">📲 Tirar dúvidas no WhatsApp</button>
-</div>
-</section></div><div aria-labelledby="tab-impressao" class="cg-view" id="cg-view-impressao" role="tabpanel"><div id="impressao-module"><section id="imp-calculadora">
+</section></div><div id="telas-produtos"></div><div aria-labelledby="tab-impressao" class="cg-view" id="cg-view-impressao" role="tabpanel"><div id="impressao-module"><section id="imp-calculadora">
 <div class="container">
 <p class="sec-eye">// módulo Impressão de Apostilas</p>
 <h2 class="sec-title">Monte seu Pedido</h2>
