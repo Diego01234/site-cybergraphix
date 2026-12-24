@@ -21,7 +21,7 @@ function promoHtml(p) {
   const from = t.length > 1 ? '<span class="promo-from">a partir de</span> ' : '';
   return `<div class="promo-box">
       <span class="promo-off">-${off}%</span>
-      <span class="promo-flag">🎄 PROMOÇÃO DE NATAL</span>
+      <span class="promo-flag">🔥 OFERTA</span>
       <div class="promo-de">DE: <s>${fmt(de)}</s></div>
       <div class="promo-por">POR: ${from}<strong>${fmt(por)}</strong></div>
     </div>`;
@@ -85,7 +85,7 @@ function renderCard(p) {
       <p class="product-name">${p.name}</p>
       <p class="product-size">${p.size}</p>
       ${p.desc ? `<p class="kc-desc">${p.desc}</p>` : ''}
-      <!-- ↓ Selo "DE / POR" da promoção de Natal (valores em PROMO_NATAL) -->
+      <!-- ↓ Selo "DE / POR" de oferta (valores em PROMO_NATAL) -->
       ${promoHtml(p)}
       <div class="qty-row">
         <button class="qty-btn" onclick="chg('${p.id}',-1)">−</button>
@@ -1102,23 +1102,7 @@ function copiarSimulacao() {
        : showToast('⚠ Não consegui copiar. Tente novamente.'));
 }
 
-// ─── ❄ NEVE + PISCA-PISCA de Natal ──────────────────
-// ↓ Para mudar a quantidade de flocos, edite o 28 abaixo (0 = sem neve).
-(function xmasFX(){
-  const snow = document.getElementById('snow');
-  if (snow) for (let i = 0; i < 28; i++) {
-    const f = document.createElement('span');
-    f.className = 'flake';
-    f.textContent = i % 3 ? '❄' : '•';
-    f.style.left = (Math.random() * 100) + 'vw';
-    f.style.fontSize = (8 + Math.random() * 14) + 'px';
-    f.style.animationDuration = (8 + Math.random() * 10) + 's';
-    f.style.animationDelay = (-Math.random() * 14) + 's';
-    snow.appendChild(f);
-  }
-  const L = document.getElementById('xmasLights');
-  if (L) for (let i = 0; i < 24; i++) L.appendChild(document.createElement('i'));
-})();
+
 
 // ─── INIT ────────────────────────────────────────────
 renderAbas();
