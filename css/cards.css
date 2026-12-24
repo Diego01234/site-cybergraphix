@@ -3,3 +3,7 @@
 .op-box b{display:block;color:#ffd54a;margin-bottom:4px;}
 .op-box label{display:flex;gap:6px;align-items:flex-start;padding:5px 0;cursor:pointer;}
 .op-box input{accent-color:#ff2e44;flex-shrink:0;}
+.op-total{border-top:1px solid #444;margin-top:6px;padding-top:6px;}
+.op-total:empty{display:none;}
+.op-total strong{display:block;color:#ffd54a;font-size:.95rem;margin-top:4px;}
+.copy-item-btn{width:100%;grid-column:1/-1;padding:10px 6px;background:#0a0a0a;color:#ffd54a;border:1px solid #ffd54a;font:700 .68rem 'Poppins',sans-serif;cursor:pointer;}
