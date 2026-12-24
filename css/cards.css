@@ -1,0 +1,5 @@
+/* Opções adicionais dentro do card */
+.op-box{background:#0a0a0a;color:#f2f4f5;padding:10px;font:600 .72rem 'Poppins',sans-serif;}
+.op-box b{display:block;color:#ffd54a;margin-bottom:4px;}
+.op-box label{display:flex;gap:6px;align-items:flex-start;padding:5px 0;cursor:pointer;}
+.op-box input{accent-color:#ff2e44;flex-shrink:0;}
